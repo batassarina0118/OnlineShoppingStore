@@ -1,12 +1,12 @@
 enum OrderStatus { placed, packed, shipped, delivered, cancelled }
 
 extension OrderStatusX on OrderStatus {
+  /// The 4 steps shown in the tracking timeline.
   static const trackingSteps = [
     OrderStatus.placed,
     OrderStatus.packed,
     OrderStatus.shipped,
     OrderStatus.delivered,
-    OrderStatus.cancelled,
   ];
 
   String get label => switch (this) {
@@ -21,7 +21,7 @@ extension OrderStatusX on OrderStatus {
     OrderStatus.placed => 'Your order has been placed successfully.',
     OrderStatus.packed => 'Your order has been packed and is ready to ship.',
     OrderStatus.shipped =>
-      'Your order has been shipped and is on the way to your delivery address',
+      'Your order has been shipped and is on the way to your delivery address.',
     OrderStatus.delivered => 'Your order has been delivered.',
     OrderStatus.cancelled => 'This order was cancelled.',
   };
@@ -31,9 +31,9 @@ enum PaymentMethod { esewa, khalti, fonepay, cod }
 
 extension PaymentMethodX on PaymentMethod {
   String get label => switch (this) {
-    PaymentMethod.esewa => 'esewa',
-    PaymentMethod.khalti => 'khalti',
-    PaymentMethod.fonepay => 'fonepay',
+    PaymentMethod.esewa => 'eSewa',
+    PaymentMethod.khalti => 'Khalti',
+    PaymentMethod.fonepay => 'Fonepay',
     PaymentMethod.cod => 'Cash on Delivery',
   };
 }
@@ -41,7 +41,7 @@ extension PaymentMethodX on PaymentMethod {
 class OrderItem {
   final String productId;
   final String name;
-  final String imageUrl;
+  final String imageUrl; // empty = show placeholder icon
   final String size;
   final String color;
   final double unitPrice;
@@ -50,7 +50,7 @@ class OrderItem {
   const OrderItem({
     required this.productId,
     required this.name,
-    required this.imageUrl,
+    this.imageUrl = '',
     required this.size,
     required this.color,
     required this.unitPrice,
@@ -77,9 +77,10 @@ class ShippingAddress {
     required this.street,
   });
 
-  String get fullAddress => '$street, $ward, $municipality, $district, $province';
+  String get formatted => '$street, $municipality, $district, $province';
 }
 
+/// What checkout sends when the user taps "Place Order".
 class PlaceOrderRequest {
   final List<OrderItem> items;
   final ShippingAddress address;
@@ -123,7 +124,9 @@ class Order {
 
   double get subtotal => items.fold(0.0, (sum, i) => sum + i.lineTotal);
   double get total => subtotal + shippingCost;
+  int get itemCount => items.fold(0, (sum, i) => sum + i.quantity);
 
+  /// Business rule: customer can cancel only before it ships.
   bool get canCancel =>
       status == OrderStatus.placed || status == OrderStatus.packed;
 
@@ -131,8 +134,7 @@ class Order {
     OrderStatus? status,
     Map<OrderStatus, DateTime>? statusDates,
     String? cancelReason,
-  }) =>
-  Order(
+  }) => Order(
     id: id,
     orderNumber: orderNumber,
     items: items,
