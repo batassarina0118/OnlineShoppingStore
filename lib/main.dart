@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:online_shopping/view/cart_view.dart';
 import 'package:online_shopping/view/login_view.dart';
 
 void main() {
@@ -8,18 +10,18 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Poshak',
       theme: ThemeData(
-        
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF936B46),
+        ),
+        useMaterial3: true,
       ),
-      home: const LoginView(),
+      home: const CartView(),
     );
   }
 }
-
