@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'register_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -240,13 +241,17 @@ class _LoginViewState extends State<LoginView> {
                     children: [
                       const Text("Don't have an account? "),
                       GestureDetector(
-                        onTap: () {},
-                        child: const Text(
-                          "Sign Up",
-                          style: TextStyle(
-                              color: brown, fontWeight: FontWeight.bold),
-                        ),
-                      ),
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const RegisterView()),
+    );
+  },
+  child: const Text(
+    "Sign Up",
+    style: TextStyle(color: brown, fontWeight: FontWeight.bold),
+  ),
+),
                     ],
                   ),
                 ),
