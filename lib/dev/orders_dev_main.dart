@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../features/orders/models/order.dart';
 import '../features/orders/presentation/orders_page.dart';
 import '../features/orders/providers/order_providers.dart';
@@ -50,7 +51,9 @@ class _DevHome extends ConsumerWidget {
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: () async {
-                await ref.read(ordersProvider.notifier).place(
+                await ref
+                    .read(ordersProvider.notifier)
+                    .place(
                       const PlaceOrderRequest(
                         items: [
                           OrderItem(
