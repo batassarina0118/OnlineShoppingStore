@@ -1,5 +1,4 @@
-import 'package:online_shopping/features/orders/models/order.dart';
-
+import '../models/order.dart';
 abstract class OrderRepository {
   Future<List<Order>> getOrders();
   Future<Order> getOrder(String id);

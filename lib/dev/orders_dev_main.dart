@@ -2,17 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../features/orders/models/order.dart';
-import '../features/orders/presentation/orders_page.dart';
+import '../features/orders/orders_routes.dart';
 import '../features/orders/providers/order_providers.dart';
 
-// TEMPORARY router. The lead's real router replaces this later.
+// TEMPORARY router for running the orders module alone.
 final _router = GoRouter(
   initialLocation: '/',
   routes: [
     GoRoute(path: '/', builder: (_, _) => const _DevHome()),
-    GoRoute(path: '/orders', builder: (_, _) => const OrdersPage()),
-    // Add these back when you create the pages:
-    // /orders/:id, /orders/:id/track, /order-confirmation/:id
+    ...orderRoutes,
   ],
 );
 
@@ -22,9 +20,8 @@ void main() {
       child: MaterialApp.router(
         title: 'Orders (dev)',
         routerConfig: _router,
-        // TEMPORARY theme. The team theme replaces this later.
         theme: ThemeData(
-          colorSchemeSeed: const Color(0xFF8B5A2B),
+          colorSchemeSeed: const Color(0xFF936B46),
           useMaterial3: true,
         ),
       ),
@@ -50,7 +47,7 @@ class _DevHome extends ConsumerWidget {
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: () async {
-                await ref.read(ordersProvider.notifier).place(
+                final order = await ref.read(ordersProvider.notifier).place(
                       const PlaceOrderRequest(
                         items: [
                           OrderItem(
@@ -73,7 +70,9 @@ class _DevHome extends ConsumerWidget {
                         paymentMethod: PaymentMethod.cod,
                       ),
                     );
-                if (context.mounted) context.push('/orders');
+                if (context.mounted) {
+                  context.go('/order-confirmation/${order.id}');
+                }
               },
               child: const Text('Simulate: Place a test order'),
             ),
