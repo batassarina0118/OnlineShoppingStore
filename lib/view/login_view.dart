@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'register_view.dart';
+import 'profile_view.dart';
 
 
 class LoginView extends StatefulWidget {
@@ -12,6 +13,8 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   bool _obscure = true;
   bool _remember = false;
+  final _emailController = TextEditingController();
+final _passwordController = TextEditingController();
 
   static const Color brown = Color(0xFF8B5A2B);
 
@@ -93,6 +96,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 6),
                 TextField(
+                  controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: "Enter your email",
@@ -111,6 +115,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 6),
                 TextField(
+                  controller: _passwordController,
                   obscureText: _obscure,
                   decoration: InputDecoration(
                     hintText: "Enter your password",
@@ -161,7 +166,12 @@ class _LoginViewState extends State<LoginView> {
                   width: double.infinity,
                   height: 48,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+  Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(builder: (context) => const ProfileView()),
+  );
+},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: brown,
                       foregroundColor: Colors.white,
