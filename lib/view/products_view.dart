@@ -156,14 +156,14 @@ class _ProductsViewState extends State<ProductsView> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('All Products', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
-                SizedBox(height: 4),
-                Text('352 products', style: TextStyle(fontSize: 13, color: AppColors.textGrey)),
-              ],
-            ),
+          Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    const Text('All Products', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
+    const SizedBox(height: 4),
+    Text('${sampleProducts.length} products', style: const TextStyle(fontSize: 13, color: AppColors.textGrey)),
+  ],
+),
             Row(
               children: [
                 const Text('Sort by:', style: TextStyle(fontSize: 13, color: AppColors.textGrey)),
