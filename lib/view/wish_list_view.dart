@@ -95,85 +95,88 @@ class _WishListViewState extends State<WishListView> {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: WishlistStore.instance,
-      builder: (context, _) {
-        final savedProducts = WishlistStore.instance.products;
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: AnimatedBuilder(
+        animation: WishlistStore.instance,
+        builder: (context, _) {
+          final savedProducts = WishlistStore.instance.products;
 
-        return SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1100),
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'My Wishlist',
-                                style: TextStyle(
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textDark,
+          return SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1100),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'My Wishlist',
+                                  style: TextStyle(
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textDark,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${savedProducts.length} saved '
-                                '${savedProducts.length == 1 ? 'item' : 'items'}',
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: AppColors.textGrey,
+                                const SizedBox(height: 4),
+                                Text(
+                                  '${savedProducts.length} saved '
+                                  '${savedProducts.length == 1 ? 'item' : 'items'}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: AppColors.textGrey,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: _addProduct,
-                          icon: const Icon(Icons.add),
-                          label: const Text('Add products'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.brown,
-                            side: const BorderSide(color: AppColors.brown),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
+                              ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    Expanded(
-                      child: savedProducts.isEmpty
-                          ? _emptyWishlist()
-                          : ListView.separated(
-                              itemCount: savedProducts.length,
-                              separatorBuilder: (_, _) =>
-                                  const SizedBox(height: 12),
-                              itemBuilder: (context, index) {
-                                final product = savedProducts[index];
-                                return _WishlistProductCard(
-                                  product: product,
-                                  onRemove: () => _removeProduct(product),
-                                );
-                              },
+                          OutlinedButton.icon(
+                            onPressed: _addProduct,
+                            icon: const Icon(Icons.add),
+                            label: const Text('Add products'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.brown,
+                              side: const BorderSide(color: AppColors.brown),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 14,
+                              ),
                             ),
-                    ),
-                  ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      Expanded(
+                        child: savedProducts.isEmpty
+                            ? _emptyWishlist()
+                            : ListView.separated(
+                                itemCount: savedProducts.length,
+                                separatorBuilder: (_, _) =>
+                                    const SizedBox(height: 12),
+                                itemBuilder: (context, index) {
+                                  final product = savedProducts[index];
+                                  return _WishlistProductCard(
+                                    product: product,
+                                    onRemove: () => _removeProduct(product),
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
