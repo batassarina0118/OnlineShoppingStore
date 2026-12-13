@@ -1,7 +1,11 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
+//import 'package:online_shopping/view/cart_view.dart';
+=======
 import 'package:online_shopping/view/cart_view.dart';
 import 'package:online_shopping/view/home_view.dart';
+>>>>>>> main
 import 'package:online_shopping/view/login_view.dart';
 import 'view/home_view.dart';
 
@@ -36,7 +40,7 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const HomeView(),
+      home: const LoginView(),
     );
   }
 }

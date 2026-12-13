@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'register_view.dart';
+<<<<<<< HEAD
+import 'profile_view.dart';
+
+=======
+import 'home_view.dart';
+>>>>>>> main
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -11,6 +17,15 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   bool _obscure = true;
   bool _remember = false;
+<<<<<<< Updated upstream
+<<<<<<< HEAD
+  final _emailController = TextEditingController();
+final _passwordController = TextEditingController();
+=======
+  
+>>>>>>> main
+=======
+>>>>>>> Stashed changes
 
   static const Color brown = Color(0xFF8B5A2B);
 
@@ -92,6 +107,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 6),
                 TextField(
+                  controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: "Enter your email",
@@ -110,6 +126,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 6),
                 TextField(
+                  controller: _passwordController,
                   obscureText: _obscure,
                   decoration: InputDecoration(
                     hintText: "Enter your password",
@@ -160,7 +177,19 @@ class _LoginViewState extends State<LoginView> {
                   width: double.infinity,
                   height: 48,
                   child: ElevatedButton(
-                    onPressed: () {},
+<<<<<<< HEAD
+                    onPressed: () {
+  Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(builder: (context) => const ProfileView()),
+=======
+                   onPressed: () {
+  Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(builder: (context) => const HomeView()),
+>>>>>>> main
+  );
+},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: brown,
                       foregroundColor: Colors.white,
