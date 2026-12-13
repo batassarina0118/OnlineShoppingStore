@@ -17,12 +17,15 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   bool _obscure = true;
   bool _remember = false;
+<<<<<<< Updated upstream
 <<<<<<< HEAD
   final _emailController = TextEditingController();
 final _passwordController = TextEditingController();
 =======
   
 >>>>>>> main
+=======
+>>>>>>> Stashed changes
 
   static const Color brown = Color(0xFF8B5A2B);
 

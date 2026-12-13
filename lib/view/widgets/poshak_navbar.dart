@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../home_view.dart';
 import '../products_view.dart';
+import '../wish_list_view.dart';
 import '../../utils/app_colors.dart';
 
 // The top bar (logo, links, search, icons, user) shown on every page.
@@ -12,7 +14,9 @@ class PoshakNavBar extends StatelessWidget {
 
   void _openLink(BuildContext context, String label) {
     if (label == activeLink) return;
-    final Widget page = label == 'Home' ? const HomeView() : const ProductsView();
+    final Widget page = label == 'Home'
+        ? const HomeView()
+        : const ProductsView();
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
   }
 
@@ -38,7 +42,11 @@ class PoshakNavBar extends StatelessWidget {
                 SizedBox(width: 8),
                 Text(
                   'Poshak',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.textDark),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
+                  ),
                 ),
               ],
             ),
@@ -56,7 +64,9 @@ class PoshakNavBar extends StatelessWidget {
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: label == activeLink ? AppColors.brown : Colors.transparent,
+                          color: label == activeLink
+                              ? AppColors.brown
+                              : Colors.transparent,
                           width: 2,
                         ),
                       ),
@@ -75,7 +85,10 @@ class PoshakNavBar extends StatelessWidget {
                   child: TextField(
                     decoration: InputDecoration(
                       hintText: 'Search for clothes, brands, etc...',
-                      hintStyle: const TextStyle(fontSize: 13, color: AppColors.textGrey),
+                      hintStyle: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textGrey,
+                      ),
                       prefixIcon: const Icon(Icons.search, size: 20),
                       isDense: true,
                       filled: true,
@@ -97,14 +110,26 @@ class PoshakNavBar extends StatelessWidget {
             const Spacer(),
 
           // Icons + user
-          const Icon(Icons.favorite_border),
+          IconButton(
+            tooltip: 'Wishlist',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const WishListView()),
+              );
+            },
+            icon: const Icon(Icons.favorite_border),
+          ),
           const SizedBox(width: 18),
           const Icon(Icons.shopping_bag_outlined),
           const SizedBox(width: 18),
           const CircleAvatar(
             radius: 16,
             backgroundColor: AppColors.brown,
-            child: Text('S', style: TextStyle(color: Colors.white, fontSize: 14)),
+            child: Text(
+              'S',
+              style: TextStyle(color: Colors.white, fontSize: 14),
+            ),
           ),
           if (isWide) ...const [
             SizedBox(width: 8),
