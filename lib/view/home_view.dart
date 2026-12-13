@@ -1,10 +1,12 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../model/product.dart';
 import '../utils/app_colors.dart';
 import 'widgets/poshak_navbar.dart';
 import 'widgets/product_card.dart';
 import 'products_view.dart';
-import 'dart:ui';
+import 'categories_view.dart';
+
 // Allows the lists to be dragged with a mouse, finger or trackpad
 class _DragScrollBehavior extends MaterialScrollBehavior {
   @override
@@ -15,6 +17,7 @@ class _DragScrollBehavior extends MaterialScrollBehavior {
         PointerDeviceKind.stylus,
       };
 }
+
 class _Category {
   final String name;
   final IconData icon;
@@ -48,17 +51,18 @@ class HomeView extends StatelessWidget {
             ),
             Expanded(
               child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _heroBanner(context),
                     const SizedBox(height: 32),
-                    _sectionTitle(context, 'Shop by Category'),
+                    _sectionTitle(context, 'Shop by Category', const CategoriesView()),
                     const SizedBox(height: 16),
                     _categoryRow(),
                     const SizedBox(height: 32),
-                    _sectionTitle(context, 'Trending Now'),
+                    _sectionTitle(context, 'Trending Now', const ProductsView()),
                     const SizedBox(height: 16),
                     _trendingList(),
                   ],
@@ -132,7 +136,12 @@ class HomeView extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const ProductsView()),
+                        );
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.brown,
                         foregroundColor: Colors.white,
@@ -153,7 +162,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _sectionTitle(BuildContext context, String title) {
+  // Title + "View All" button. The 'page' says which page View All opens.
+  Widget _sectionTitle(BuildContext context, String title, Widget page) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -162,7 +172,7 @@ class HomeView extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const ProductsView()),
+              MaterialPageRoute(builder: (_) => page),
             );
           },
           child: const Row(
@@ -177,10 +187,11 @@ class HomeView extends StatelessWidget {
     );
   }
 
-   Widget _categoryRow() {
+  Widget _categoryRow() {
     return ScrollConfiguration(
       behavior: _DragScrollBehavior(),
       child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
         scrollDirection: Axis.horizontal,
         child: Row(
           children: _categories.map((c) {
@@ -207,23 +218,24 @@ class HomeView extends StatelessWidget {
     );
   }
 
-   Widget _trendingList() {
+  Widget _trendingList() {
     return SizedBox(
-      height: 300,
+      height: 260,
       child: ScrollConfiguration(
         behavior: _DragScrollBehavior(),
         child: ListView.separated(
+          physics: const AlwaysScrollableScrollPhysics(),
           scrollDirection: Axis.horizontal,
           itemCount: 5,
           separatorBuilder: (context, index) => const SizedBox(width: 16),
           itemBuilder: (context, index) {
             return SizedBox(
-              width: 200,
+              width: 160,
               child: ProductCard(product: sampleProducts[index], showRating: true),
             );
           },
         ),
       ),
     );
-   }
+  }
 }
