@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+# Project specific
+.vscode/settings.json
+devtools_options.yaml
+flutter_*.png
+flutter_*.log
