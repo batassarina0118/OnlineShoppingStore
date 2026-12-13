@@ -23,7 +23,7 @@ class UserModel {
   static UserModel currentUser = UserModel(
     fullName: 'Basuna Manandhar',
     email: 'basuna123@gmail.com',
-    password: 'poshak123',
+    password: '123poshak',
     phone: '9876541230',
     address: ' Kathmandu, Nepal',
   );
