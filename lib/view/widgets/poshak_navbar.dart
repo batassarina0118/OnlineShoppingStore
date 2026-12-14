@@ -4,6 +4,7 @@ import '../home_view.dart';
 import '../products_view.dart';
 import '../wish_list_view.dart';
 import '../../utils/app_colors.dart';
+import '../profile_view.dart'; // CHANGE 1: was '../personal_info_view.dart'
 
 // The top bar (logo, links, search, icons, user) shown on every page.
 class PoshakNavBar extends StatelessWidget {
@@ -123,12 +124,23 @@ class PoshakNavBar extends StatelessWidget {
           const SizedBox(width: 18),
           const Icon(Icons.shopping_bag_outlined),
           const SizedBox(width: 18),
-          const CircleAvatar(
-            radius: 16,
-            backgroundColor: AppColors.brown,
-            child: Text(
-              'S',
-              style: TextStyle(color: Colors.white, fontSize: 14),
+
+          // Profile avatar: opens the Profile page
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                // CHANGE 2: was const PersonalInfoView()
+                MaterialPageRoute(builder: (_) => const ProfileView()),
+              );
+            },
+            child: const CircleAvatar(
+              radius: 16,
+              backgroundColor: AppColors.brown,
+              child: Text(
+                'P',
+                style: TextStyle(color: Colors.white, fontSize: 14),
+              ),
             ),
           ),
           if (isWide) ...const [

@@ -16,15 +16,12 @@ class UserModel {
   String get initial =>
       fullName.trim().isEmpty ? '?' : fullName.trim()[0].toUpperCase();
 
-
-
  
-
-  static; UserModel currentUser = UserModel(
-    fullName: 'Basuna Manandhar',
-    email: 'basuna123@gmail.com',
-    password: '123poshak',
+  static UserModel currentUser = UserModel(
+    fullName: 'Basuna',
+    email: 'Basuna@gmail.com',
+    password: '123poahak',
     phone: '9876541230',
-    address: ' Kathmandu, Nepal',
+    address: 'Kathmandu, Nepal',
   );
 }
