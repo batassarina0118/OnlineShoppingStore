@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'register_view.dart';
 import 'home_view.dart';
 import 'admin/admin_login_view.dart';
+<<<<<<< HEAD
+=======
+
+>>>>>>> 843ed21f35433e8c36dac874e7e333580441a229
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
 
@@ -38,21 +42,21 @@ class _LoginViewState extends State<LoginView> {
       ),
     ],
   ),
-  actions: [
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(Icons.search, color: Colors.black87),
-    ),
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(Icons.notifications_none, color: Colors.black87),
-    ),
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(Icons.account_circle_outlined, color: Colors.black87),
-    ),
-    const SizedBox(width: 4),
-  ],
+  // actions: [
+  //   IconButton(
+  //     onPressed: () {},
+  //     icon: const Icon(Icons.search, color: Colors.black87),
+  //   ),
+  //   IconButton(
+  //     onPressed: () {},
+  //     icon: const Icon(Icons.notifications_none, color: Colors.black87),
+  //   ),
+  //   IconButton(
+  //     onPressed: () {},
+  //     icon: const Icon(Icons.account_circle_outlined, color: Colors.black87),
+  //   ),
+  //   const SizedBox(width: 4),
+  // ],
 ),
 
       body: Center(
@@ -260,6 +264,22 @@ class _LoginViewState extends State<LoginView> {
   ),
 ),
                     ],
+                  ),
+                ),
+                                const SizedBox(height: 8),
+                Center(
+                  child: TextButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const AdminLoginView()),
+                      );
+                    },
+                    icon: const Icon(Icons.admin_panel_settings_outlined,
+                        size: 18),
+                    label: const Text('Login as Admin'),
+                    style: TextButton.styleFrom(foregroundColor: brown),
                   ),
                 ),
               ],

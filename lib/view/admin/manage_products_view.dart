@@ -52,6 +52,10 @@ class _ManageProductsViewState extends State<ManageProductsView> {
 
     return Scaffold(
       backgroundColor: kAdminCream,
+<<<<<<< HEAD
+=======
+      
+>>>>>>> 843ed21f35433e8c36dac874e7e333580441a229
       appBar: AppBar(
         backgroundColor: kAdminCream,
         elevation: 0,
