@@ -20,13 +20,13 @@ class _ProfileViewState extends State<ProfileView> {
 
     return Scaffold(
       backgroundColor: kCream,
-      appBar: AppBar(
-        backgroundColor: kCream,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-        title: const Text('Profile',
-            style: TextStyle(color: kBrown, fontWeight: FontWeight.bold)),
-      ),
+    appBar: AppBar(
+  backgroundColor: kCream,
+  elevation: 0,
+  iconTheme: const IconThemeData(color: kBrown),
+  title: const Text('Profile',
+      style: TextStyle(color: kBrown, fontWeight: FontWeight.bold)),
+),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
