@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
+import '../features/orders/controllers/order_controller.dart';
 import '../features/orders/models/order.dart';
 import '../features/orders/orders_routes.dart';
-import '../features/orders/providers/order_providers.dart';
 
 // TEMPORARY router for running the orders module alone.
 final _router = GoRouter(
@@ -15,25 +16,29 @@ final _router = GoRouter(
 );
 
 void main() {
+  Get.put<OrderController>(OrderController(), permanent: true);
   runApp(
-    ProviderScope(
-      child: MaterialApp.router(
-        title: 'Orders (dev)',
-        routerConfig: _router,
-        theme: ThemeData(
-          colorSchemeSeed: const Color(0xFF936B46),
-          useMaterial3: true,
-        ),
+    GetMaterialApp.router(
+      title: 'Orders (dev)',
+      routeInformationProvider: _router.routeInformationProvider,
+      routeInformationParser: _router.routeInformationParser,
+      routerDelegate: _router.routerDelegate,
+      backButtonDispatcher: _router.backButtonDispatcher,
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF936B46),
+        useMaterial3: true,
       ),
     ),
   );
 }
 
-class _DevHome extends ConsumerWidget {
+class _DevHome extends StatelessWidget {
   const _DevHome();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    final controller = getOrderController();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Orders module (dev home)')),
       body: Center(
@@ -47,29 +52,29 @@ class _DevHome extends ConsumerWidget {
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: () async {
-                final order = await ref.read(ordersProvider.notifier).place(
-                      const PlaceOrderRequest(
-                        items: [
-                          OrderItem(
-                            productId: 'dev1',
-                            name: 'Test Kurta',
-                            size: 'M',
-                            color: 'Pink',
-                            unitPrice: 1499,
-                            quantity: 2,
-                          ),
-                        ],
-                        address: ShippingAddress(
-                          fullName: 'Test User',
-                          phone: '9800000000',
-                          province: 'Bagmati',
-                          district: 'Kathmandu',
-                          municipality: 'Kathmandu Metropolitan',
-                          street: 'Ward 1',
-                        ),
-                        paymentMethod: PaymentMethod.cod,
+                final order = await controller.placeOrder(
+                  const PlaceOrderRequest(
+                    items: [
+                      OrderItem(
+                        productId: 'dev1',
+                        name: 'Test Kurta',
+                        size: 'M',
+                        color: 'Pink',
+                        unitPrice: 1499,
+                        quantity: 2,
                       ),
-                    );
+                    ],
+                    address: ShippingAddress(
+                      fullName: 'Test User',
+                      phone: '9800000000',
+                      province: 'Bagmati',
+                      district: 'Kathmandu',
+                      municipality: 'Kathmandu Metropolitan',
+                      street: 'Ward 1',
+                    ),
+                    paymentMethod: PaymentMethod.cod,
+                  ),
+                );
                 if (context.mounted) {
                   context.go('/order-confirmation/${order.id}');
                 }

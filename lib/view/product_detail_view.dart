@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../features/orders/controllers/order_controller.dart';
+import '../features/orders/models/order.dart';
+import '../features/orders/presentation/order_confirmation_page.dart';
 import '../model/product.dart';
 import '../utils/app_colors.dart';
 import 'widgets/poshak_navbar.dart';
@@ -20,6 +25,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
     const Color(0xFFF2A07F),
     const Color(0xFF222222),
   ];
+  final List<String> _colorNames = ['Cream', 'Pink', 'Coral', 'Black'];
 
   String _selectedSize = 'M';
   int _selectedColor = 0;
@@ -279,6 +285,8 @@ class _ProductDetailViewState extends State<ProductDetailView> {
   }
 
   Widget _buttons() {
+    final controller = getOrderController();
+
     return Row(
       children: [
         Expanded(
@@ -300,20 +308,65 @@ class _ProductDetailViewState extends State<ProductDetailView> {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.beige,
-              foregroundColor: AppColors.brown,
-              elevation: 0,
-              padding: const EdgeInsets.symmetric(vertical: 18),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          child: Obx(
+            () => ElevatedButton(
+              onPressed: controller.isPlacing.value
+                  ? null
+                  : () => _buyNow(controller),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.beige,
+                foregroundColor: AppColors.brown,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+              child: Text(
+                controller.isPlacing.value ? 'Placing Order...' : 'Buy Now',
+              ),
             ),
-            child: const Text('Buy Now'),
           ),
         ),
       ],
     );
+  }
+
+  Future<void> _buyNow(OrderController controller) async {
+    try {
+      final order = await controller.placeOrder(
+        PlaceOrderRequest(
+          items: [
+            OrderItem(
+              productId: _product.name,
+              name: _product.name,
+              imageUrl: _product.image ?? '',
+              size: _selectedSize,
+              color: _colorNames[_selectedColor],
+              unitPrice: _product.price.toDouble(),
+              quantity: _quantity,
+            ),
+          ],
+          address: const ShippingAddress(
+            fullName: 'Samrina Prajapati',
+            phone: '9801234567',
+            province: 'Bagmati',
+            district: 'Kathmandu',
+            municipality: 'Kathmandu Metropolitan',
+            street: 'Ward 3, Lazimpat',
+          ),
+          paymentMethod: PaymentMethod.cod,
+        ),
+      );
+
+      if (!mounted) return;
+      Get.to(() => OrderConfirmationPage(orderId: order.id));
+    } catch (error) {
+      if (!mounted) return;
+      Get.snackbar(
+        'Could not place order',
+        error.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    }
   }
 
   Widget _accordion(String title, String content) {
