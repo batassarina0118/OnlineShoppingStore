@@ -1,23 +1,126 @@
 import 'package:flutter/material.dart';
-
-import '../home_view.dart';
-import '../products_view.dart';
-import '../wish_list_view.dart';
 import '../../utils/app_colors.dart';
+import '../home_view.dart';
+import '../categories_view.dart';
+import '../products_view.dart';
+import '../cart_view.dart';
+import '../login_view.dart';
 
-// The top bar (logo, links, search, icons, user) shown on every page.
-class PoshakNavBar extends StatelessWidget {
+// The top bar shown on every page.
+// Wide screens: full bar. Phones: logo + menu icon + search icon.
+class PoshakNavBar extends StatefulWidget {
   final List<String> links; // e.g. ['Home', 'Categories']
   final String activeLink; // the underlined one
 
   const PoshakNavBar({super.key, this.links = const [], this.activeLink = ''});
 
-  void _openLink(BuildContext context, String label) {
-    if (label == activeLink) return;
-    final Widget page = label == 'Home'
-        ? const HomeView()
-        : const ProductsView();
+  @override
+  State<PoshakNavBar> createState() => _PoshakNavBarState();
+}
+
+class _PoshakNavBarState extends State<PoshakNavBar> {
+  bool _showSearch = false; // phone only: is the search box open?
+
+  void _openLink(String label) {
+    if (label == widget.activeLink) return;
+    final Widget page;
+    if (label == 'Home') {
+      page = const HomeView();
+    } else if (label == 'Categories') {
+      page = const CategoriesView();
+    } else {
+      page = const ProductsView();
+    }
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => page));
+  }
+
+  void _openMenu() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final label in widget.links)
+              ListTile(
+                title: Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: label == widget.activeLink
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                    color: label == widget.activeLink
+                        ? AppColors.brown
+                        : AppColors.textDark,
+                  ),
+                ),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _openLink(label);
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openCart() {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => const CartView()));
+  }
+
+  void _logout() {
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginView()),
+      (route) => false,
+    );
+  }
+
+  Widget _searchField() {
+    return TextField(
+      decoration: InputDecoration(
+        hintText: 'Search for clothes, brands, etc...',
+        hintStyle: const TextStyle(fontSize: 13, color: AppColors.textGrey),
+        prefixIcon: const Icon(Icons.search, size: 20),
+        isDense: true,
+        filled: true,
+        fillColor: AppColors.background,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+      ),
+    );
+  }
+
+  Widget _logo() {
+    return GestureDetector(
+      onTap: () => Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const HomeView()),
+        (route) => false,
+      ),
+      child: const Row(
+        children: [
+          Icon(Icons.checkroom, color: AppColors.brown, size: 28),
+          SizedBox(width: 8),
+          Text(
+            'Poshak',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textDark,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -26,118 +129,125 @@ class PoshakNavBar extends StatelessWidget {
 
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Logo
-          GestureDetector(
-            onTap: () => Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (_) => const HomeView()),
-              (route) => false,
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isWide ? 24 : 8,
+              vertical: 14,
             ),
-            child: const Row(
-              children: [
-                Icon(Icons.checkroom, color: AppColors.brown, size: 28),
-                SizedBox(width: 8),
-                Text(
-                  'Poshak',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textDark,
-                  ),
-                ),
-              ],
+            child: isWide ? _wideRow() : _phoneRow(),
+          ),
+          // Phone only: search box that opens under the bar
+          if (!isWide && _showSearch)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: _searchField(),
             ),
-          ),
-
-          // Links
-          if (isWide)
-            for (final label in links)
-              Padding(
-                padding: const EdgeInsets.only(left: 28),
-                child: InkWell(
-                  onTap: () => _openLink(context, label),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: label == activeLink
-                              ? AppColors.brown
-                              : Colors.transparent,
-                          width: 2,
-                        ),
-                      ),
-                    ),
-                    child: Text(label, style: const TextStyle(fontSize: 14)),
-                  ),
-                ),
-              ),
-
-          // Search box (only on wide screens)
-          if (isWide)
-            Expanded(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 380),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: 'Search for clothes, brands, etc...',
-                      hintStyle: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.textGrey,
-                      ),
-                      prefixIcon: const Icon(Icons.search, size: 20),
-                      isDense: true,
-                      filled: true,
-                      fillColor: AppColors.background,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: AppColors.border),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: AppColors.border),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            )
-          else
-            const Spacer(),
-
-          // Icons + user
-          IconButton(
-            tooltip: 'Wishlist',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const WishListView()),
-              );
-            },
-            icon: const Icon(Icons.favorite_border),
-          ),
-          const SizedBox(width: 18),
-          const Icon(Icons.shopping_bag_outlined),
-          const SizedBox(width: 18),
-          const CircleAvatar(
-            radius: 16,
-            backgroundColor: AppColors.brown,
-            child: Text(
-              'S',
-              style: TextStyle(color: Colors.white, fontSize: 14),
-            ),
-          ),
-          if (isWide) ...const [
-            SizedBox(width: 8),
-            Text('Samrina', style: TextStyle(fontSize: 14)),
-            Icon(Icons.keyboard_arrow_down),
-          ],
         ],
       ),
+    );
+  }
+
+  // ---------- Wide screens (Chrome, tablets) ----------
+  Widget _wideRow() {
+    return Row(
+      children: [
+        _logo(),
+        for (final label in widget.links)
+          Padding(
+            padding: const EdgeInsets.only(left: 28),
+            child: InkWell(
+              onTap: () => _openLink(label),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: label == widget.activeLink
+                          ? AppColors.brown
+                          : Colors.transparent,
+                      width: 2,
+                    ),
+                  ),
+                ),
+                child: Text(label, style: const TextStyle(fontSize: 14)),
+              ),
+            ),
+          ),
+        Expanded(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: _searchField(),
+            ),
+          ),
+        ),
+        const Icon(Icons.favorite_border),
+        const SizedBox(width: 18),
+        InkWell(onTap: _openCart, child: const Icon(Icons.shopping_bag_outlined)),
+        const SizedBox(width: 18),
+        InkWell(
+          onTap: _logout,
+          child: const Row(
+            children: [
+              CircleAvatar(
+                radius: 16,
+                backgroundColor: AppColors.brown,
+                child: Text('S', style: TextStyle(color: Colors.white, fontSize: 14)),
+              ),
+              SizedBox(width: 8),
+              Text('Samrina', style: TextStyle(fontSize: 14)),
+              Icon(Icons.keyboard_arrow_down),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---------- Phones ----------
+  Widget _phoneRow() {
+    return Row(
+      children: [
+        if (widget.links.isNotEmpty)
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.menu),
+            onPressed: _openMenu,
+          )
+        else
+          const SizedBox(width: 8),
+        _logo(),
+        const Spacer(),
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          icon: Icon(_showSearch ? Icons.close : Icons.search),
+          onPressed: () => setState(() => _showSearch = !_showSearch),
+        ),
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.favorite_border),
+          onPressed: () {},
+        ),
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.shopping_bag_outlined),
+          onPressed: _openCart,
+        ),
+        InkWell(
+          onTap: _logout,
+          child: const Padding(
+            padding: EdgeInsets.only(left: 4, right: 4),
+            child: CircleAvatar(
+              radius: 16,
+              backgroundColor: AppColors.brown,
+              child: Text('S', style: TextStyle(color: Colors.white, fontSize: 14)),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
