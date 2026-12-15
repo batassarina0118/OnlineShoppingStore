@@ -60,7 +60,7 @@ class HomeView extends StatelessWidget {
                     const SizedBox(height: 32),
                     _sectionTitle(context, 'Shop by Category', const CategoriesView()),
                     const SizedBox(height: 16),
-                    _categoryRow(),
+                    _categoryRow(context),
                     const SizedBox(height: 32),
                     _sectionTitle(context, 'Trending Now', const ProductsView()),
                     const SizedBox(height: 16),
@@ -187,7 +187,8 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _categoryRow() {
+  // Each category box opens the products of that category directly.
+  Widget _categoryRow(BuildContext context) {
     return ScrollConfiguration(
       behavior: _DragScrollBehavior(),
       child: SingleChildScrollView(
@@ -195,21 +196,34 @@ class HomeView extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: _categories.map((c) {
-            return Container(
-              width: 110,
-              height: 80,
-              margin: const EdgeInsets.only(right: 12),
-              decoration: BoxDecoration(
+            return Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Material(
                 color: const Color(0xFFF3EEE9),
                 borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(c.icon, size: 28, color: AppColors.textDark),
-                  const SizedBox(height: 8),
-                  Text(c.name, style: const TextStyle(fontSize: 12)),
-                ],
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ProductsView(category: c.name),
+                      ),
+                    );
+                  },
+                  child: SizedBox(
+                    width: 110,
+                    height: 80,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(c.icon, size: 28, color: AppColors.textDark),
+                        const SizedBox(height: 8),
+                        Text(c.name, style: const TextStyle(fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             );
           }).toList(),
