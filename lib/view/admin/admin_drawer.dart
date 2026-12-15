@@ -5,6 +5,7 @@ import 'admin_theme.dart';
 import 'manage_categories_view.dart';
 import 'manage_products_view.dart';
 import 'manage_stock_view.dart';
+import 'manage_orders_view.dart';
 
 class _DrawerItem {
   final String label;
@@ -53,7 +54,8 @@ class AdminDrawer extends StatelessWidget {
           () => const ManageCategoriesView()),
       _DrawerItem('Stock', Icons.inventory_2_outlined,
           () => const ManageStockView()),
-      const _DrawerItem('Orders', Icons.receipt_long_outlined, null),
+            _DrawerItem('Orders', Icons.receipt_long_outlined,
+          () => const ManageOrdersView()),
       const _DrawerItem('Customers', Icons.people_outline, null),
       const _DrawerItem('Payments', Icons.payments_outlined, null),
       const _DrawerItem('Coupons', Icons.local_offer_outlined, null),
