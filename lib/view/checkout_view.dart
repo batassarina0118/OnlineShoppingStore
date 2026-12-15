@@ -14,283 +14,441 @@ class CheckoutView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: background,
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF0E5D5),
-        elevation: 0,
-        title: const Text(
-          'Checkout',
-          style: TextStyle(
-            color: darkBrown,
-            fontWeight: FontWeight.bold,
-          ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildTopBar(context),
+
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(18),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 850),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // BACK BUTTON AND CHECKOUT TITLE
+                        Row(
+                          children: [
+                            IconButton(
+                              onPressed: () {
+                                Navigator.maybePop(context);
+                              },
+                              icon: const Icon(
+                                Icons.arrow_back,
+                                color: darkBrown,
+                                size: 21,
+                              ),
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(),
+                            ),
+                            const SizedBox(width: 12),
+                            const Text(
+                              'Checkout',
+                              style: TextStyle(
+                                fontSize: 21,
+                                fontWeight: FontWeight.bold,
+                                color: darkBrown,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 22),
+
+                        // SHIPPING ADDRESS
+                        _sectionTitle('1', 'Shipping Address'),
+
+                        const SizedBox(height: 16),
+
+                        _formCard(
+                          child: Column(
+                            children: [
+                              const _CheckoutTextField(
+                                label: 'Full Name *',
+                                hint: 'Enter your full name',
+                              ),
+
+                              const SizedBox(height: 15),
+
+                              const _CheckoutTextField(
+                                label: 'Phone Number *',
+                                hint: '+977 98XXXXXXXX',
+                              ),
+
+                              const SizedBox(height: 15),
+
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  if (constraints.maxWidth < 450) {
+                                    return const Column(
+                                      children: [
+                                        _CheckoutTextField(
+                                          label: 'Province *',
+                                          hint: 'Select Province',
+                                          dropdown: true,
+                                        ),
+                                        SizedBox(height: 15),
+                                        _CheckoutTextField(
+                                          label: 'District *',
+                                          hint: 'Select district',
+                                          dropdown: true,
+                                        ),
+                                      ],
+                                    );
+                                  }
+
+                                  return const Row(
+                                    children: [
+                                      Expanded(
+                                        child: _CheckoutTextField(
+                                          label: 'Province *',
+                                          hint: 'Select Province',
+                                          dropdown: true,
+                                        ),
+                                      ),
+                                      SizedBox(width: 15),
+                                      Expanded(
+                                        child: _CheckoutTextField(
+                                          label: 'District *',
+                                          hint: 'Select district',
+                                          dropdown: true,
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+
+                              const SizedBox(height: 15),
+
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  if (constraints.maxWidth < 450) {
+                                    return const Column(
+                                      children: [
+                                        _CheckoutTextField(
+                                          label: 'Municipality *',
+                                          hint: 'Select municipality',
+                                          dropdown: true,
+                                        ),
+                                        SizedBox(height: 15),
+                                        _CheckoutTextField(
+                                          label: 'Street Address *',
+                                          hint: 'House number, street, ward no.',
+                                        ),
+                                      ],
+                                    );
+                                  }
+
+                                  return const Row(
+                                    children: [
+                                      Expanded(
+                                        child: _CheckoutTextField(
+                                          label: 'Municipality *',
+                                          hint: 'Select municipality',
+                                          dropdown: true,
+                                        ),
+                                      ),
+                                      SizedBox(width: 15),
+                                      Expanded(
+                                        child: _CheckoutTextField(
+                                          label: 'Street Address *',
+                                          hint: 'House number, street, ward no.',
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 28),
+
+                        // ORDER SUMMARY
+                        _sectionTitle('2', 'Order Summary'),
+
+                        const SizedBox(height: 16),
+
+                        _formCard(
+                          child: Column(
+                            children: [
+                              const Row(
+                                children: [
+                                  Expanded(
+                                    flex: 4,
+                                    child: Text(
+                                      'Product',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: darkBrown,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 2,
+                                    child: Text(
+                                      'Price',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: darkBrown,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      'Qty',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: darkBrown,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 2,
+                                    child: Text(
+                                      'Total',
+                                      textAlign: TextAlign.end,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: darkBrown,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const Divider(height: 25),
+
+                              const _ProductRow(
+                                name: "Women's Summer Sleeveless Dress",
+                                price: 'Rs. 1500',
+                                quantity: '1',
+                                total: 'Rs. 1500',
+                              ),
+
+                              const Divider(height: 20),
+
+                              const _ProductRow(
+                                name: 'Casual Shirt',
+                                price: 'Rs. 1200',
+                                quantity: '2',
+                                total: 'Rs. 2400',
+                              ),
+
+                              const Divider(height: 25),
+
+                              _priceRow('Subtotal', 'Rs. 3900'),
+
+                              const SizedBox(height: 9),
+
+                              _priceRow('Shipping', 'Rs. 100'),
+
+                              const Divider(height: 25),
+
+                              _priceRow(
+                                'Total',
+                                'Rs. 4000',
+                                bold: true,
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 25),
+
+                        // PROCEED TO PAYMENT BUTTON
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: brown,
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(7),
+                              ),
+                            ),
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Proceed to Payment',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                SizedBox(width: 10),
+                                Icon(Icons.arrow_forward, size: 18),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 25),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-        iconTheme: const IconThemeData(color: darkBrown),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 850),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // SHIPPING ADDRESS
+    );
+  }
 
-                _sectionTitle('1', 'Shipping Address'),
+  // POSHAK TOP HEADER
 
-                const SizedBox(height: 18),
+  Widget _buildTopBar(BuildContext context) {
+    return Container(
+      height: 62,
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      decoration: const BoxDecoration(
+        color: Color(0xFFF0E5D5),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final bool showSearchBar = constraints.maxWidth > 500;
 
-                _formCard(
-                  child: Column(
-                    children: [
-                      const _CheckoutTextField(
-                        label: 'Full Name *',
-                        hint: 'Enter your full name',
+          return Row(
+            children: [
+              const Icon(
+                Icons.checkroom_outlined,
+                color: brown,
+                size: 25,
+              ),
+
+              const SizedBox(width: 7),
+
+              const Text(
+                'Poshak',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: darkBrown,
+                ),
+              ),
+
+              const Spacer(),
+
+              // DESKTOP SEARCH BAR
+              if (showSearchBar)
+                SizedBox(
+                  width: constraints.maxWidth * 0.32,
+                  height: 36,
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: 'Search for clothes, brands...',
+                      hintStyle: const TextStyle(fontSize: 11),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        size: 18,
+                        color: brown,
                       ),
-
-                      const SizedBox(height: 15),
-
-                      const _CheckoutTextField(
-                        label: 'Phone Number *',
-                        hint: '+977 98XXXXXXXX',
+                      filled: true,
+                      fillColor: background,
+                      contentPadding: EdgeInsets.zero,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        borderSide: BorderSide.none,
                       ),
+                    ),
+                  ),
+                )
 
-                      const SizedBox(height: 15),
-
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          if (constraints.maxWidth < 450) {
-                            return const Column(
-                              children: [
-                                _CheckoutTextField(
-                                  label: 'Province *',
-                                  hint: 'Select Province',
-                                  dropdown: true,
-                                ),
-                                SizedBox(height: 15),
-                                _CheckoutTextField(
-                                  label: 'District *',
-                                  hint: 'Select district',
-                                  dropdown: true,
-                                ),
-                              ],
-                            );
-                          }
-
-                          return const Row(
-                            children: [
-                              Expanded(
-                                child: _CheckoutTextField(
-                                  label: 'Province *',
-                                  hint: 'Select Province',
-                                  dropdown: true,
-                                ),
-                              ),
-                              SizedBox(width: 15),
-                              Expanded(
-                                child: _CheckoutTextField(
-                                  label: 'District *',
-                                  hint: 'Select district',
-                                  dropdown: true,
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-
-                      const SizedBox(height: 15),
-
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          if (constraints.maxWidth < 450) {
-                            return const Column(
-                              children: [
-                                _CheckoutTextField(
-                                  label: 'Municipality *',
-                                  hint: 'Select municipality',
-                                  dropdown: true,
-                                ),
-                                SizedBox(height: 15),
-                                _CheckoutTextField(
-                                  label: 'Street Address *',
-                                  hint: 'House number, street, ward no.',
-                                ),
-                              ],
-                            );
-                          }
-
-                          return const Row(
-                            children: [
-                              Expanded(
-                                child: _CheckoutTextField(
-                                  label: 'Municipality *',
-                                  hint: 'Select municipality',
-                                  dropdown: true,
-                                ),
-                              ),
-                              SizedBox(width: 15),
-                              Expanded(
-                                child: _CheckoutTextField(
-                                  label: 'Street Address *',
-                                  hint: 'House number, street, ward no.',
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                    ],
+              // MOBILE SEARCH ICON
+              else
+                IconButton(
+                  tooltip: 'Search',
+                  onPressed: () {
+                    _showSearchDialog(context);
+                  },
+                  icon: const Icon(
+                    Icons.search,
+                    color: brown,
+                    size: 25,
                   ),
                 ),
 
-                const SizedBox(height: 28),
+              const SizedBox(width: 8),
 
-                // ORDER SUMMARY
+              // NOTIFICATION
+              const Icon(
+                Icons.notifications_none,
+                color: brown,
+                size: 24,
+              ),
 
-                _sectionTitle('2', 'Order Summary'),
+              const SizedBox(width: 16),
 
-                const SizedBox(height: 18),
-
-                _formCard(
-                  child: Column(
-                    children: [
-                      // TABLE HEADER
-
-                      const Row(
-                        children: [
-                          Expanded(
-                            flex: 4,
-                            child: Text(
-                              'Product',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: darkBrown,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Price',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: darkBrown,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              'Qty',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: darkBrown,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Total',
-                              textAlign: TextAlign.end,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: darkBrown,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const Divider(height: 25),
-
-                      const _ProductRow(
-                        name: "Women's Summer Sleeveless Dress",
-                        price: 'Rs. 1500',
-                        quantity: '1',
-                        total: 'Rs. 1500',
-                      ),
-
-                      const Divider(height: 20),
-
-                      const _ProductRow(
-                        name: 'Casual Shirt',
-                        price: 'Rs. 1200',
-                        quantity: '2',
-                        total: 'Rs. 2400',
-                      ),
-
-                      const Divider(height: 25),
-
-                      // PRICE DETAILS
-
-                      _priceRow('Subtotal', 'Rs. 3900'),
-                      const SizedBox(height: 9),
-
-                      _priceRow('Shipping', 'Rs. 100'),
-
-                      const Divider(height: 25),
-
-                      _priceRow(
-                        'Total',
-                        'Rs. 4000',
-                        bold: true,
-                      ),
-                    ],
+              // PROFILE
+              const CircleAvatar(
+                radius: 16,
+                backgroundColor: brown,
+                child: Text(
+                  'S',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
                   ),
                 ),
-
-                const SizedBox(height: 25),
-
-                // PROCEED BUTTON
-
-                
-// PROCEED BUTTON
-
-SizedBox(
-  width: double.infinity,
-  height: 48,
-  child: ElevatedButton(
-    onPressed: () {
-      // Payment functionality will be added later
-    },
-    style: ElevatedButton.styleFrom(
-      backgroundColor: brown,
-      foregroundColor: Colors.white,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(7),
+              ),
+            ],
+          );
+        },
       ),
-    ),
-    child: const Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          'Proceed to Payment',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+    );
+  }
+
+  // MOBILE SEARCH DIALOG
+
+  void _showSearchDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: background,
+          title: const Text(
+            'Search Products',
+            style: TextStyle(color: darkBrown),
           ),
-        ),
-        SizedBox(width: 10),
-        Icon(Icons.arrow_forward, size: 18),
-      ],
-    ),
-  ),
-),
-
-
-                const SizedBox(height: 25),
-              ],
+          content: const TextField(
+            autofocus: true,
+            decoration: InputDecoration(
+              hintText: 'Search for clothes, brands...',
+              prefixIcon: Icon(
+                Icons.search,
+                color: brown,
+              ),
+              border: OutlineInputBorder(),
             ),
           ),
-        ),
-      ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text(
+                'Close',
+                style: TextStyle(color: brown),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -324,7 +482,7 @@ SizedBox(
     );
   }
 
-  // CARD CONTAINER
+  // FORM CARD
 
   static Widget _formCard({required Widget child}) {
     return Container(
@@ -403,7 +561,9 @@ class _CheckoutTextField extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
+
         const SizedBox(height: 7),
+
         SizedBox(
           height: 42,
           child: TextField(
@@ -482,7 +642,9 @@ class _ProductRow extends StatelessWidget {
                   size: 20,
                 ),
               ),
+
               const SizedBox(width: 8),
+
               Expanded(
                 child: Text(
                   name,
@@ -495,6 +657,7 @@ class _ProductRow extends StatelessWidget {
             ],
           ),
         ),
+
         Expanded(
           flex: 2,
           child: Text(
@@ -505,6 +668,7 @@ class _ProductRow extends StatelessWidget {
             ),
           ),
         ),
+
         Expanded(
           child: Text(
             quantity,
@@ -515,6 +679,7 @@ class _ProductRow extends StatelessWidget {
             ),
           ),
         ),
+
         Expanded(
           flex: 2,
           child: Text(
