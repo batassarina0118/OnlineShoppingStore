@@ -17,21 +17,31 @@ class AdminDrawer extends StatelessWidget {
   final String current; // label of the page that is open now
   const AdminDrawer({super.key, required this.current});
 
-  void _open(BuildContext context, _DrawerItem item) {
-    Navigator.pop(context); // close the drawer
+   void _open(BuildContext context, _DrawerItem item) {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+
+    navigator.pop(); // close the drawer
     if (item.label == current) return;
 
     final page = item.page;
     if (page == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(content: Text('${item.label} is coming soon')),
       );
       return;
     }
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => page()),
+
+    // Rebuild the stack as: Customer Login -> Dashboard -> page
+    navigator.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const AdminDashboardView()),
+      (route) => route.isFirst,
     );
+
+    // The dashboard is already open for 'Dashboard'; other pages go on top
+    if (item.label != 'Dashboard') {
+      navigator.push(MaterialPageRoute(builder: (_) => page()));
+    }
   }
 
   void _logout(BuildContext context) {
