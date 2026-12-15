@@ -1,6 +1,9 @@
+
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:online_shopping/view/checkout_view.dart';
 import 'package:online_shopping/view/login_view.dart';
+import 'package:online_shopping/view/cart_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,6 +18,16 @@ class AppScrollBehavior extends MaterialScrollBehavior {
         PointerDeviceKind.trackpad,
         PointerDeviceKind.stylus,
       };
+
+  // Remove the stretching overscroll effect
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    return child;
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -32,7 +45,7 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const LoginView(),
+      home: const CheckoutView(),
     );
   }
 }
