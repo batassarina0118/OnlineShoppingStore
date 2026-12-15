@@ -113,13 +113,6 @@ class _WishListViewState extends State<WishListView> {
                     children: [
                       Row(
                         children: [
-                          IconButton(
-                            onPressed: () => Navigator.pop(context),
-                            tooltip: 'Back to home',
-                            icon: const Icon(Icons.arrow_back),
-                            color: AppColors.textDark,
-                          ),
-                          const SizedBox(width: 8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
