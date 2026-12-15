@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../utils/validators.dart';
-import 'admin_menu_temp_view.dart';
+import 'admin_dashboard_view.dart';
 import 'admin_theme.dart';
 
 class AdminLoginView extends StatefulWidget {
@@ -33,7 +33,7 @@ class _AdminLoginViewState extends State<AdminLoginView> {
     if (_email.text.trim() == _adminEmail && _password.text == _adminPassword) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const AdminMenuTempView()),
+        MaterialPageRoute(builder: (_) => const AdminDashboardView()),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -109,7 +109,7 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                       validator: Validators.email,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
-                        hintText: 'admin@poshak.com',
+                        hintText: 'Enter your email',
                         prefixIcon: const Icon(Icons.mail_outline),
                         border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8)),

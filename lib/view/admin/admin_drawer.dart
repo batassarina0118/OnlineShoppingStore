@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../login_view.dart';
-import 'admin_menu_temp_view.dart';
+import 'admin_dashboard_view.dart';
 import 'admin_theme.dart';
 import 'manage_categories_view.dart';
 import 'manage_products_view.dart';
@@ -44,9 +44,9 @@ class AdminDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-       final items = <_DrawerItem>[
+    final items = <_DrawerItem>[
       _DrawerItem('Dashboard', Icons.dashboard_outlined,
-          () => const AdminMenuTempView()),
+          () => const AdminDashboardView()),
       _DrawerItem('Products', Icons.archive_outlined,
           () => const ManageProductsView()),
       _DrawerItem('Categories', Icons.category_outlined,
