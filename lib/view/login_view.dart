@@ -13,7 +13,6 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   bool _obscure = true;
   bool _remember = false;
-  
 
   static const Color brown = Color(0xFF8B5A2B);
 
@@ -23,38 +22,39 @@ class _LoginViewState extends State<LoginView> {
       backgroundColor: const Color(0xFFF8EFE8),
 
       // Top navbar
-  appBar: AppBar(
-  backgroundColor: const Color(0xFFF8EFE8),
-  elevation: 0,
-  titleSpacing: 0,
-  iconTheme: const IconThemeData(color: Colors.black87), // hamburger color
-  title: Row(
-    children: const [
-      Icon(Icons.checkroom_outlined, color: Colors.black87),
-      SizedBox(width: 6),
-      Text(
-        "Poshak",
-        style: TextStyle(
-            fontWeight: FontWeight.bold, color: Colors.black87),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF8EFE8),
+        elevation: 0,
+        titleSpacing: 0,
+        iconTheme: const IconThemeData(color: Colors.black87),
+        title: Row(
+          children: const [
+            Icon(Icons.checkroom_outlined, color: Colors.black87),
+            SizedBox(width: 6),
+            Text(
+              "Poshak",
+              style: TextStyle(
+                  fontWeight: FontWeight.bold, color: Colors.black87),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.search, color: Colors.black87),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.notifications_none, color: Colors.black87),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.account_circle_outlined,
+                color: Colors.black87),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
-    ],
-  ),
-  // actions: [
-  //   IconButton(
-  //     onPressed: () {},
-  //     icon: const Icon(Icons.search, color: Colors.black87),
-  //   ),
-  //   IconButton(
-  //     onPressed: () {},
-  //     icon: const Icon(Icons.notifications_none, color: Colors.black87),
-  //   ),
-  //   IconButton(
-  //     onPressed: () {},
-  //     icon: const Icon(Icons.account_circle_outlined, color: Colors.black87),
-  //   ),
-  //   const SizedBox(width: 4),
-  // ],
-),
 
       body: Center(
         child: SingleChildScrollView(
@@ -164,11 +164,12 @@ class _LoginViewState extends State<LoginView> {
                   height: 48,
                   child: ElevatedButton(
                     onPressed: () {
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(builder: (context) => const HomeView()),
-  );
-},
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const HomeView()),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: brown,
                       foregroundColor: Colors.white,
@@ -249,21 +250,25 @@ class _LoginViewState extends State<LoginView> {
                     children: [
                       const Text("Don't have an account? "),
                       GestureDetector(
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const RegisterView()),
-    );
-  },
-  child: const Text(
-    "Sign Up",
-    style: TextStyle(color: brown, fontWeight: FontWeight.bold),
-  ),
-),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const RegisterView()),
+                          );
+                        },
+                        child: const Text(
+                          "Sign Up",
+                          style: TextStyle(
+                              color: brown, fontWeight: FontWeight.bold),
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                                const SizedBox(height: 8),
+
+                // LOGIN AS ADMIN (new)
+                const SizedBox(height: 8),
                 Center(
                   child: TextButton.icon(
                     onPressed: () {

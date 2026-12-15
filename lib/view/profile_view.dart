@@ -94,11 +94,12 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _card({required Widget child}) => Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
+   Widget _card({required Widget child}) => Material(
+        color: Colors.white,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.black12),
+          side: const BorderSide(color: Colors.black12),
         ),
         child: child,
       );

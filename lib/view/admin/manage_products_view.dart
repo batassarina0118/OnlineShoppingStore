@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../model/admin_catalog_model.dart';
+import 'admin_drawer.dart';
 import 'admin_theme.dart';
 import 'product_form_view.dart';
 
@@ -52,7 +53,7 @@ class _ManageProductsViewState extends State<ManageProductsView> {
 
     return Scaffold(
       backgroundColor: kAdminCream,
-      
+      drawer: const AdminDrawer(current: 'Products'),
       appBar: AppBar(
         backgroundColor: kAdminCream,
         elevation: 0,
