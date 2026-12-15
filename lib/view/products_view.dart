@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import '../model/product.dart';
 import '../utils/app_colors.dart';
+import '../utils/app_nav.dart';
 import 'widgets/poshak_navbar.dart';
 import 'widgets/product_card.dart';
 
-// StatefulWidget because the checkboxes, sizes, colors and the
-// sort dropdown change when the user taps them.
+// category == null  -> "Women" page with all products
+// category == 'Dresses' -> only dresses
 class ProductsView extends StatefulWidget {
-  const ProductsView({super.key});
+  final String? category;
+  const ProductsView({super.key, this.category});
 
   @override
   State<ProductsView> createState() => _ProductsViewState();
@@ -21,6 +23,8 @@ class _ProductsViewState extends State<ProductsView> {
     'Kurtas': false,
     'Outerwear': false,
     'Bags': false,
+    'Footwear': false,
+    'Accessories': false,
   };
   final List<String> _sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   final List<Color> _colors = [
@@ -36,31 +40,80 @@ class _ProductsViewState extends State<ProductsView> {
   String _sort = 'Newest';
 
   @override
+  void initState() {
+    super.initState();
+    // Opened from a category? Tick that box.
+    if (widget.category != null && _categories.containsKey(widget.category)) {
+      _categories[widget.category!] = true;
+    }
+  }
+
+  List<String> get _selectedCategories =>
+      _categories.entries.where((e) => e.value).map((e) => e.key).toList();
+
+  List<Product> get _filtered {
+    final selected = _selectedCategories;
+    List<Product> list = selected.isEmpty
+        ? List.of(sampleProducts)
+        : sampleProducts.where((p) => selected.contains(p.category)).toList();
+    if (_sort == 'Price: Low to High') {
+      list.sort((a, b) => a.price.compareTo(b.price));
+    } else if (_sort == 'Price: High to Low') {
+      list.sort((a, b) => b.price.compareTo(a.price));
+    }
+    return list;
+  }
+
+  // Back from "Dresses" goes to "Women"; back from "Women" goes to Home.
+    // Back goes to the page you came from.
+  void _goBack() {
+    if (widget.category != null) {
+      if (Navigator.canPop(context)) {
+        Navigator.pop(context); // came from the Categories page
+      } else {
+        AppNav.toWomen(context); // came from a product page
+      }
+    } else {
+      AppNav.toHome(context);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final bool isWide = MediaQuery.of(context).size.width > 900;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            const PoshakNavBar(links: ['Women', 'Men', 'Kids'], activeLink: 'Women'),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (isWide) ...[
-                      SizedBox(width: 200, child: _filters()),
-                      const SizedBox(width: 32),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        _goBack();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          child: Column(
+            children: [
+              const PoshakNavBar(
+                links: ['Home', 'Categories', 'New Arrivals', 'Deals'],
+                activeLink: '',
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (isWide) ...[
+                        SizedBox(width: 200, child: _filters()),
+                        const SizedBox(width: 32),
+                      ],
+                      Expanded(child: _productArea()),
                     ],
-                    Expanded(child: _productArea()),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -150,63 +203,80 @@ class _ProductsViewState extends State<ProductsView> {
 
   // ---------- RIGHT: title + sort + grid ----------
   Widget _productArea() {
+    final products = _filtered;
+    final selected = _selectedCategories;
+    final String title = selected.length == 1 ? selected.first : 'All Products';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-          Column(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    const Text('All Products', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
-    const SizedBox(height: 4),
-    Text('${sampleProducts.length} products', style: const TextStyle(fontSize: 13, color: AppColors.textGrey)),
-  ],
-),
-            Row(
-              children: [
-                const Text('Sort by:', style: TextStyle(fontSize: 13, color: AppColors.textGrey)),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: DropdownButton<String>(
-                    value: _sort,
-                    underline: const SizedBox(),
-                    items: ['Newest', 'Price: Low to High', 'Price: High to Low']
-                        .map((s) => DropdownMenuItem(value: s, child: Text(s, style: const TextStyle(fontSize: 13))))
-                        .toList(),
-                    onChanged: (value) => setState(() => _sort = value ?? 'Newest'),
-                  ),
-                ),
-              ],
+            IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: _goBack,
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 4),
+                  Text('${products.length} products',
+                      style: const TextStyle(fontSize: 13, color: AppColors.textGrey)),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: AppColors.border),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: DropdownButton<String>(
+                value: _sort,
+                underline: const SizedBox(),
+                isDense: true,
+                items: ['Newest', 'Price: Low to High', 'Price: High to Low']
+                    .map((s) => DropdownMenuItem(
+                          value: s,
+                          child: Text(s, style: const TextStyle(fontSize: 12)),
+                        ))
+                    .toList(),
+                onChanged: (value) => setState(() => _sort = value ?? 'Newest'),
+              ),
             ),
           ],
         ),
         const SizedBox(height: 20),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            // Decide how many columns fit in the available width
-            final int columns = (constraints.maxWidth / 220).floor().clamp(2, 5);
-            return GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: sampleProducts.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                childAspectRatio: 0.62,
-              ),
-              itemBuilder: (context, index) => ProductCard(product: sampleProducts[index]),
-            );
-          },
-        ),
+        if (products.isEmpty)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 60),
+            child: Center(
+              child: Text('No products in this category yet.',
+                  style: TextStyle(color: AppColors.textGrey)),
+            ),
+          )
+        else
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final int columns = (constraints.maxWidth / 220).floor().clamp(2, 5);
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: products.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  childAspectRatio: 0.62,
+                ),
+                itemBuilder: (context, index) => ProductCard(product: products[index]),
+              );
+            },
+          ),
       ],
     );
   }

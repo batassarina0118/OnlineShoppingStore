@@ -8,6 +8,7 @@ class Product {
   final int reviews;
   final Color color; // placeholder color used if there is no image
   final String? image; // example: 'assets/images/dress.jpg'
+  final String category; // Dresses, Tops, Bottoms, Kurtas, Outerwear, Bags...
 
   const Product({
     required this.name,
@@ -16,6 +17,7 @@ class Product {
     this.reviews = 100,
     required this.color,
     this.image,
+    this.category = 'Dresses',
   });
 }
 
@@ -28,6 +30,7 @@ const List<Product> sampleProducts = [
     reviews: 128,
     color: Color(0xFFEADBC8),
     image: 'assets/images/floral_maxi_dress.jpg',
+    category: 'Dresses',
   ),
   Product(
     name: 'Cotton Kurta Set',
@@ -36,6 +39,7 @@ const List<Product> sampleProducts = [
     reviews: 96,
     color: Color(0xFFE3A9A0),
     image: 'assets/images/cotton_kurta_set.jpg',
+    category: 'Kurtas',
   ),
   Product(
     name: 'Oversized Shirt',
@@ -44,6 +48,7 @@ const List<Product> sampleProducts = [
     reviews: 110,
     color: Color(0xFFD9C7B0),
     image: 'assets/images/oversized_shirt.jpg',
+    category: 'Tops',
   ),
   Product(
     name: 'Linen Top',
@@ -52,6 +57,7 @@ const List<Product> sampleProducts = [
     reviews: 78,
     color: Color(0xFFB5C9A6),
     image: 'assets/images/linen_top.jpg',
+    category: 'Tops',
   ),
   Product(
     name: 'Tan Shoulder Bag',
@@ -60,6 +66,7 @@ const List<Product> sampleProducts = [
     reviews: 63,
     color: Color(0xFFB98B63),
     image: 'assets/images/tan_shoulder_bag.jpg',
+    category: 'Bags',
   ),
   Product(
     name: 'Embroidered Kurta',
@@ -68,6 +75,7 @@ const List<Product> sampleProducts = [
     reviews: 84,
     color: Color(0xFFEFE0CF),
     image: 'assets/images/embroidered_kurta.jpg',
+    category: 'Kurtas',
   ),
   Product(
     name: 'Basic Black Top',
@@ -76,6 +84,7 @@ const List<Product> sampleProducts = [
     reviews: 150,
     color: Color(0xFF8E8E8E),
     image: 'assets/images/basic_black_top.jpg',
+    category: 'Tops',
   ),
   Product(
     name: 'High Waist Jeans',
@@ -84,6 +93,7 @@ const List<Product> sampleProducts = [
     reviews: 92,
     color: Color(0xFF9DB4CE),
     image: 'assets/images/high_waist_jeans.jpg',
+    category: 'Bottoms',
   ),
   Product(
     name: 'Trench Coat',
@@ -92,6 +102,7 @@ const List<Product> sampleProducts = [
     reviews: 54,
     color: Color(0xFFD2B896),
     image: 'assets/images/trench_coat.jpg',
+    category: 'Outerwear',
   ),
   Product(
     name: 'A-Line Kurta',
@@ -100,5 +111,6 @@ const List<Product> sampleProducts = [
     reviews: 71,
     color: Color(0xFFA9BC95),
     image: 'assets/images/a_line_kurta.jpg',
+    category: 'Kurtas',
   ),
 ];

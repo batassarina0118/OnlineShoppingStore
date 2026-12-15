@@ -158,7 +158,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 8),
 
-                // LOGIN BUTTON
+                // LOGIN BUTTON -> opens the Home page
                 SizedBox(
                   width: double.infinity,
                   height: 48,
@@ -243,7 +243,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 16),
 
-                // Sign up
+                // Sign up -> opens the Register page
                 Center(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
