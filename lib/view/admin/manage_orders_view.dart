@@ -134,7 +134,7 @@ class _ManageOrdersViewState extends State<ManageOrdersView> {
                                   Text(o.customerName),
                                   const SizedBox(height: 2),
                                   Text(
-                                    '${AdminOrders.dateText(o.date)}  •  ${o.itemCount} items',
+'${AdminOrders.dateText(o.date)}  •  ${o.itemCount} ${o.itemCount == 1 ? 'item' : 'items'}',
                                     style: const TextStyle(
                                         fontSize: 12, color: Colors.black54),
                                   ),
