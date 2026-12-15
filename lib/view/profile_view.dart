@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../model/user_model.dart';
 import 'personal_info_view.dart';
 import 'login_view.dart';
+import 'wish_list_view.dart';
 
 const kBrown = Color(0xFF8B5A2B);
 const kCream = Color(0xFFF8F4EE);
@@ -75,8 +76,11 @@ class _ProfileViewState extends State<ProfileView> {
                   _comingSoon('My Orders');
                 }),
                 const Divider(height: 1),
-                _menuItem(Icons.favorite_border, 'Wishlist', () {
-                  _comingSoon('Wishlist');
+                               _menuItem(Icons.favorite_border, 'Wishlist', () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const WishListView()),
+                  );
                 }),
                 const Divider(height: 1),
                 ListTile(
