@@ -4,7 +4,8 @@ import '../home_view.dart';
 import '../categories_view.dart';
 import '../products_view.dart';
 import '../cart_view.dart';
-import '../login_view.dart';
+import '../wish_list_view.dart';
+import '../profile_view.dart';
 
 // The top bar shown on every page.
 // Wide screens: full bar. Phones: logo + menu icon + search icon.
@@ -70,12 +71,14 @@ class _PoshakNavBarState extends State<PoshakNavBar> {
     Navigator.push(context, MaterialPageRoute(builder: (_) => const CartView()));
   }
 
-  void _logout() {
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const LoginView()),
-      (route) => false,
-    );
+  void _openWishlist() {
+    Navigator.push(
+        context, MaterialPageRoute(builder: (_) => const WishListView()));
+  }
+
+  void _openProfile() {
+    Navigator.push(
+        context, MaterialPageRoute(builder: (_) => const ProfileView()));
   }
 
   Widget _searchField() {
@@ -120,6 +123,14 @@ class _PoshakNavBarState extends State<PoshakNavBar> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _avatar() {
+    return const CircleAvatar(
+      radius: 16,
+      backgroundColor: AppColors.brown,
+      child: Text('P', style: TextStyle(color: Colors.white, fontSize: 14)),
     );
   }
 
@@ -184,22 +195,26 @@ class _PoshakNavBarState extends State<PoshakNavBar> {
             ),
           ),
         ),
-        const Icon(Icons.favorite_border),
-        const SizedBox(width: 18),
-        InkWell(onTap: _openCart, child: const Icon(Icons.shopping_bag_outlined)),
-        const SizedBox(width: 18),
+        IconButton(
+          tooltip: 'Wishlist',
+          onPressed: _openWishlist,
+          icon: const Icon(Icons.favorite_border),
+        ),
+        const SizedBox(width: 10),
+        IconButton(
+          tooltip: 'Cart',
+          onPressed: _openCart,
+          icon: const Icon(Icons.shopping_bag_outlined),
+        ),
+        const SizedBox(width: 10),
         InkWell(
-          onTap: _logout,
-          child: const Row(
+          onTap: _openProfile,
+          child: Row(
             children: [
-              CircleAvatar(
-                radius: 16,
-                backgroundColor: AppColors.brown,
-                child: Text('S', style: TextStyle(color: Colors.white, fontSize: 14)),
-              ),
-              SizedBox(width: 8),
-              Text('Samrina', style: TextStyle(fontSize: 14)),
-              Icon(Icons.keyboard_arrow_down),
+              _avatar(),
+              const SizedBox(width: 8),
+              const Text('Samrina', style: TextStyle(fontSize: 14)),
+              const Icon(Icons.keyboard_arrow_down),
             ],
           ),
         ),
@@ -228,23 +243,21 @@ class _PoshakNavBarState extends State<PoshakNavBar> {
         ),
         IconButton(
           visualDensity: VisualDensity.compact,
+          tooltip: 'Wishlist',
           icon: const Icon(Icons.favorite_border),
-          onPressed: () {},
+          onPressed: _openWishlist,
         ),
         IconButton(
           visualDensity: VisualDensity.compact,
+          tooltip: 'Cart',
           icon: const Icon(Icons.shopping_bag_outlined),
           onPressed: _openCart,
         ),
         InkWell(
-          onTap: _logout,
-          child: const Padding(
-            padding: EdgeInsets.only(left: 4, right: 4),
-            child: CircleAvatar(
-              radius: 16,
-              backgroundColor: AppColors.brown,
-              child: Text('S', style: TextStyle(color: Colors.white, fontSize: 14)),
-            ),
+          onTap: _openProfile,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 4, right: 4),
+            child: _avatar(),
           ),
         ),
       ],

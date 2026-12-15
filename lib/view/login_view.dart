@@ -12,6 +12,7 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   bool _obscure = true;
   bool _remember = false;
+  
 
   static const Color brown = Color(0xFF8B5A2B);
 
@@ -163,12 +164,11 @@ class _LoginViewState extends State<LoginView> {
                   height: 48,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const HomeView()),
-                      );
-                    },
+  Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(builder: (context) => const HomeView()),
+  );
+},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: brown,
                       foregroundColor: Colors.white,
