@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'register_view.dart';
 import 'home_view.dart';
+import 'admin/admin_login_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -12,7 +13,6 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   bool _obscure = true;
   bool _remember = false;
-  
 
   static const Color brown = Color(0xFF8B5A2B);
 
@@ -26,7 +26,7 @@ class _LoginViewState extends State<LoginView> {
         backgroundColor: const Color(0xFFF8EFE8),
         elevation: 0,
         titleSpacing: 0,
-        iconTheme: const IconThemeData(color: Colors.black87), // hamburger color
+        iconTheme: const IconThemeData(color: Colors.black87),
         title: Row(
           children: const [
             Icon(Icons.checkroom_outlined, color: Colors.black87),
@@ -164,11 +164,12 @@ class _LoginViewState extends State<LoginView> {
                   height: 48,
                   child: ElevatedButton(
                     onPressed: () {
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(builder: (context) => const HomeView()),
-  );
-},
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const HomeView()),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: brown,
                       foregroundColor: Colors.white,
@@ -227,7 +228,7 @@ class _LoginViewState extends State<LoginView> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 14),
                           shape: RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                         ),
                         icon: const Icon(Icons.facebook, color: Colors.blue),
@@ -263,6 +264,24 @@ class _LoginViewState extends State<LoginView> {
                         ),
                       ),
                     ],
+                  ),
+                ),
+
+                // LOGIN AS ADMIN (new)
+                const SizedBox(height: 8),
+                Center(
+                  child: TextButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const AdminLoginView()),
+                      );
+                    },
+                    icon: const Icon(Icons.admin_panel_settings_outlined,
+                        size: 18),
+                    label: const Text('Login as Admin'),
+                    style: TextButton.styleFrom(foregroundColor: brown),
                   ),
                 ),
               ],
