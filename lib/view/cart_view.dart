@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:online_shopping/view/checkout_view.dart';
 
 class CartView extends StatefulWidget {
   const CartView({super.key});
@@ -178,7 +179,14 @@ class _CartViewState extends State<CartView> {
                       width: double.infinity,
                       height: 52,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const CheckoutView(),
+                            ),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: CartView.primaryColor,
                           foregroundColor: Colors.white,
