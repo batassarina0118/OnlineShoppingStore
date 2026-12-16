@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:online_shopping/view/payment_page.dart';
 
 class CheckoutView extends StatelessWidget {
   const CheckoutView({super.key});
@@ -270,7 +271,16 @@ class CheckoutView extends StatelessWidget {
                           width: double.infinity,
                           height: 48,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const PaymentPage(
+                                    totalAmount: 'Rs. 4000',
+                                  ),
+                                ),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: brown,
                               foregroundColor: Colors.white,
