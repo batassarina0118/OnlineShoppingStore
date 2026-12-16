@@ -6,6 +6,7 @@ import '../features/orders/models/order.dart';
 import '../features/orders/presentation/order_confirmation_page.dart';
 import '../model/product.dart';
 import '../utils/app_colors.dart';
+import '../utils/app_nav.dart';
 import 'widgets/poshak_navbar.dart';
 import 'widgets/product_image.dart';
 
@@ -36,31 +37,49 @@ class _ProductDetailViewState extends State<ProductDetailView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            const PoshakNavBar(),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _breadcrumb(),
-                    const SizedBox(height: 20),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final bool isWide = constraints.maxWidth > 800;
-                        return isWide ? _wideLayout() : _narrowLayout();
-                      },
-                    ),
-                  ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        // Back from the product goes to its category page (e.g. Dresses)
+        AppNav.toCategory(context, _product.category);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          child: Column(
+            children: [
+              const PoshakNavBar(),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Back arrow + breadcrumb
+                      Row(
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.arrow_back),
+                            onPressed: () =>
+                                AppNav.toCategory(context, _product.category),
+                          ),
+                          Expanded(child: _breadcrumb()),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final bool isWide = constraints.maxWidth > 800;
+                          return isWide ? _wideLayout() : _narrowLayout();
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -93,19 +112,34 @@ class _ProductDetailViewState extends State<ProductDetailView> {
     );
   }
 
-  // ---------- Pieces ----------
+  // ---------- Breadcrumb: Home > Women > Dresses > Product ----------
+  Widget _crumb(String text, VoidCallback? onTap) {
+    final Widget label = Text(
+      text,
+      style: TextStyle(
+        fontSize: 13,
+        color: onTap == null ? AppColors.textDark : AppColors.brown,
+        fontWeight: onTap == null ? FontWeight.w600 : FontWeight.normal,
+      ),
+    );
+    if (onTap == null) return label;
+    return InkWell(onTap: onTap, child: label);
+  }
+
   Widget _breadcrumb() {
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 8,
+      runSpacing: 4,
       children: [
-        const Text('Home', style: TextStyle(fontSize: 13)),
+        _crumb('Home', () => AppNav.toHome(context)),
         const Icon(Icons.chevron_right, size: 16),
-        const Text('Women', style: TextStyle(fontSize: 13)),
+        _crumb('Women', () => AppNav.toWomen(context)),
         const Icon(Icons.chevron_right, size: 16),
-        const Text('Dresses', style: TextStyle(fontSize: 13)),
+        _crumb(_product.category,
+            () => AppNav.toCategory(context, _product.category)),
         const Icon(Icons.chevron_right, size: 16),
-        Text(_product.name, style: const TextStyle(fontSize: 13)),
+        _crumb(_product.name, null),
       ],
     );
   }
@@ -171,7 +205,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
         ),
         const SizedBox(height: 16),
         const Text(
-          'Lightweight and comfortable summer dress, perfect for casual outings '
+          'Lightweight and comfortable, perfect for casual outings '
           'and everyday wear. Made with soft, breathable fabric to keep you cool all day long.',
           style: TextStyle(fontSize: 13, color: AppColors.textGrey, height: 1.5),
         ),
@@ -188,7 +222,7 @@ class _ProductDetailViewState extends State<ProductDetailView> {
         const SizedBox(height: 24),
         _buttons(),
         const SizedBox(height: 16),
-        _accordion('Product Details', 'Fabric: soft cotton blend. Machine washable. Floral print.'),
+        _accordion('Product Details', 'Fabric: soft cotton blend. Machine washable.'),
         _accordion('Size Guide', 'S = 36, M = 38, L = 40, XL = 42 (chest in inches).'),
         _accordion('Delivery & Returns', 'Delivery in 3-5 days. Easy returns within 7 days.'),
       ],

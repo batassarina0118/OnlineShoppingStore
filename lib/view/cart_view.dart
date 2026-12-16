@@ -83,7 +83,7 @@ class _CartViewState extends State<CartView> {
 
               const SizedBox(height: 16),
 
-              // Product 2
+              // Product Two
               _productCard(
                 name: 'Casual Shirt',
                 color: 'Black',

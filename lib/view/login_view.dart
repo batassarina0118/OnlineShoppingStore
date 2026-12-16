@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'register_view.dart';
 import 'home_view.dart';
+import 'admin/admin_login_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -21,38 +22,39 @@ class _LoginViewState extends State<LoginView> {
       backgroundColor: const Color(0xFFF8EFE8),
 
       // Top navbar
-  appBar: AppBar(
-  backgroundColor: const Color(0xFFF8EFE8),
-  elevation: 0,
-  titleSpacing: 0,
-  iconTheme: const IconThemeData(color: Colors.black87), // hamburger color
-  title: Row(
-    children: const [
-      Icon(Icons.checkroom_outlined, color: Colors.black87),
-      SizedBox(width: 6),
-      Text(
-        "Poshak",
-        style: TextStyle(
-            fontWeight: FontWeight.bold, color: Colors.black87),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF8EFE8),
+        elevation: 0,
+        titleSpacing: 0,
+        iconTheme: const IconThemeData(color: Colors.black87),
+        title: Row(
+          children: const [
+            Icon(Icons.checkroom_outlined, color: Colors.black87),
+            SizedBox(width: 6),
+            Text(
+              "Poshak",
+              style: TextStyle(
+                  fontWeight: FontWeight.bold, color: Colors.black87),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.search, color: Colors.black87),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.notifications_none, color: Colors.black87),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.account_circle_outlined,
+                color: Colors.black87),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
-    ],
-  ),
-  actions: [
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(Icons.search, color: Colors.black87),
-    ),
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(Icons.notifications_none, color: Colors.black87),
-    ),
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(Icons.account_circle_outlined, color: Colors.black87),
-    ),
-    const SizedBox(width: 4),
-  ],
-),
 
       body: Center(
         child: SingleChildScrollView(
@@ -156,17 +158,18 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 8),
 
-                // LOGIN BUTTON
+                // LOGIN BUTTON -> opens the Home page
                 SizedBox(
                   width: double.infinity,
                   height: 48,
                   child: ElevatedButton(
                     onPressed: () {
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(builder: (context) => const HomeView()),
-  );
-},
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const HomeView()),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: brown,
                       foregroundColor: Colors.white,
@@ -240,25 +243,45 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 const SizedBox(height: 16),
 
-                // Sign up
+                // Sign up -> opens the Register page
                 Center(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text("Don't have an account? "),
                       GestureDetector(
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const RegisterView()),
-    );
-  },
-  child: const Text(
-    "Sign Up",
-    style: TextStyle(color: brown, fontWeight: FontWeight.bold),
-  ),
-),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const RegisterView()),
+                          );
+                        },
+                        child: const Text(
+                          "Sign Up",
+                          style: TextStyle(
+                              color: brown, fontWeight: FontWeight.bold),
+                        ),
+                      ),
                     ],
+                  ),
+                ),
+
+                // LOGIN AS ADMIN (new)
+                const SizedBox(height: 8),
+                Center(
+                  child: TextButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const AdminLoginView()),
+                      );
+                    },
+                    icon: const Icon(Icons.admin_panel_settings_outlined,
+                        size: 18),
+                    label: const Text('Login as Admin'),
+                    style: TextButton.styleFrom(foregroundColor: brown),
                   ),
                 ),
               ],
