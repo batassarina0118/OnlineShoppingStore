@@ -1,14 +1,51 @@
-
 import 'package:flutter/material.dart';
+import 'package:online_shopping/view/payment_page.dart';
+
+import '../features/orders/models/order.dart';
 
 class CheckoutView extends StatelessWidget {
-  const CheckoutView({super.key});
+  const CheckoutView({super.key, this.orderItems, this.address});
+
+  final List<OrderItem>? orderItems;
+  final ShippingAddress? address;
 
   static const Color background = Color(0xFFFAF8F3);
   static const Color brown = Color(0xFF936B46);
   static const Color darkBrown = Color(0xFF493722);
   static const Color lightBrown = Color(0xFFEDE3D5);
   static const Color borderColor = Color(0xFFE8DED0);
+
+  static const List<OrderItem> defaultItems = [
+    OrderItem(
+      productId: 'summer-dress',
+      name: "Women's Summer Sleeveless Dress",
+      size: 'M',
+      color: 'White',
+      unitPrice: 1500,
+      quantity: 1,
+    ),
+    OrderItem(
+      productId: 'casual-shirt',
+      name: 'Casual Shirt',
+      size: 'L',
+      color: 'Black',
+      unitPrice: 1200,
+      quantity: 2,
+    ),
+  ];
+
+  ShippingAddress get checkoutAddress =>
+      address ??
+      const ShippingAddress(
+        fullName: 'Samrina Prajapati',
+        phone: '9801234567',
+        province: 'Bagmati',
+        district: 'Kathmandu',
+        municipality: 'Kathmandu Metropolitan',
+        street: 'Ward 3, Lazimpat',
+      );
+
+  List<OrderItem> get checkoutItems => orderItems ?? defaultItems;
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +173,8 @@ class CheckoutView extends StatelessWidget {
                                         SizedBox(height: 15),
                                         _CheckoutTextField(
                                           label: 'Street Address *',
-                                          hint: 'House number, street, ward no.',
+                                          hint:
+                                              'House number, street, ward no.',
                                         ),
                                       ],
                                     );
@@ -155,7 +193,8 @@ class CheckoutView extends StatelessWidget {
                                       Expanded(
                                         child: _CheckoutTextField(
                                           label: 'Street Address *',
-                                          hint: 'House number, street, ward no.',
+                                          hint:
+                                              'House number, street, ward no.',
                                         ),
                                       ),
                                     ],
@@ -228,25 +267,28 @@ class CheckoutView extends StatelessWidget {
 
                               const Divider(height: 25),
 
-                              const _ProductRow(
-                                name: "Women's Summer Sleeveless Dress",
-                                price: 'Rs. 1500',
-                                quantity: '1',
-                                total: 'Rs. 1500',
-                              ),
-
-                              const Divider(height: 20),
-
-                              const _ProductRow(
-                                name: 'Casual Shirt',
-                                price: 'Rs. 1200',
-                                quantity: '2',
-                                total: 'Rs. 2400',
-                              ),
+                              for (
+                                int i = 0;
+                                i < checkoutItems.length;
+                                i++
+                              ) ...[
+                                if (i > 0) const Divider(height: 20),
+                                _ProductRow(
+                                  name: checkoutItems[i].name,
+                                  price:
+                                      'Rs. ${checkoutItems[i].unitPrice.toInt()}',
+                                  quantity: '${checkoutItems[i].quantity}',
+                                  total:
+                                      'Rs. ${checkoutItems[i].lineTotal.toInt()}',
+                                ),
+                              ],
 
                               const Divider(height: 25),
 
-                              _priceRow('Subtotal', 'Rs. 3900'),
+                              _priceRow(
+                                'Subtotal',
+                                'Rs. ${checkoutItems.fold<double>(0, (sum, item) => sum + item.lineTotal).toInt()}',
+                              ),
 
                               const SizedBox(height: 9),
 
@@ -256,7 +298,7 @@ class CheckoutView extends StatelessWidget {
 
                               _priceRow(
                                 'Total',
-                                'Rs. 4000',
+                                'Rs. ${(checkoutItems.fold<double>(0, (sum, item) => sum + item.lineTotal) + 100).toInt()}',
                                 bold: true,
                               ),
                             ],
@@ -270,7 +312,24 @@ class CheckoutView extends StatelessWidget {
                           width: double.infinity,
                           height: 48,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              final total =
+                                  checkoutItems.fold<double>(
+                                    0,
+                                    (sum, item) => sum + item.lineTotal,
+                                  ) +
+                                  100;
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => PaymentPage(
+                                    totalAmount: 'Rs. ${total.toInt()}',
+                                    orderItems: checkoutItems,
+                                    address: checkoutAddress,
+                                  ),
+                                ),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: brown,
                               foregroundColor: Colors.white,
@@ -316,20 +375,14 @@ class CheckoutView extends StatelessWidget {
       height: 62,
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 18),
-      decoration: const BoxDecoration(
-        color: Color(0xFFF0E5D5),
-      ),
+      decoration: const BoxDecoration(color: Color(0xFFF0E5D5)),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final bool showSearchBar = constraints.maxWidth > 500;
 
           return Row(
             children: [
-              const Icon(
-                Icons.checkroom_outlined,
-                color: brown,
-                size: 25,
-              ),
+              const Icon(Icons.checkroom_outlined, color: brown, size: 25),
 
               const SizedBox(width: 7),
 
@@ -368,7 +421,6 @@ class CheckoutView extends StatelessWidget {
                     ),
                   ),
                 )
-
               // MOBILE SEARCH ICON
               else
                 IconButton(
@@ -376,21 +428,13 @@ class CheckoutView extends StatelessWidget {
                   onPressed: () {
                     _showSearchDialog(context);
                   },
-                  icon: const Icon(
-                    Icons.search,
-                    color: brown,
-                    size: 25,
-                  ),
+                  icon: const Icon(Icons.search, color: brown, size: 25),
                 ),
 
               const SizedBox(width: 8),
 
               // NOTIFICATION
-              const Icon(
-                Icons.notifications_none,
-                color: brown,
-                size: 24,
-              ),
+              const Icon(Icons.notifications_none, color: brown, size: 24),
 
               const SizedBox(width: 16),
 
@@ -400,10 +444,7 @@ class CheckoutView extends StatelessWidget {
                 backgroundColor: brown,
                 child: Text(
                   'S',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 13),
                 ),
               ),
             ],
@@ -429,10 +470,7 @@ class CheckoutView extends StatelessWidget {
             autofocus: true,
             decoration: InputDecoration(
               hintText: 'Search for clothes, brands...',
-              prefixIcon: Icon(
-                Icons.search,
-                color: brown,
-              ),
+              prefixIcon: Icon(Icons.search, color: brown),
               border: OutlineInputBorder(),
             ),
           ),
@@ -441,10 +479,7 @@ class CheckoutView extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text(
-                'Close',
-                style: TextStyle(color: brown),
-              ),
+              child: const Text('Close', style: TextStyle(color: brown)),
             ),
           ],
         );
@@ -499,11 +534,7 @@ class CheckoutView extends StatelessWidget {
 
   // PRICE ROW
 
-  static Widget _priceRow(
-    String label,
-    String amount, {
-    bool bold = false,
-  }) {
+  static Widget _priceRow(String label, String amount, {bool bold = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -570,15 +601,9 @@ class _CheckoutTextField extends StatelessWidget {
             readOnly: dropdown,
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: const TextStyle(
-                color: Colors.grey,
-                fontSize: 11,
-              ),
+              hintStyle: const TextStyle(color: Colors.grey, fontSize: 11),
               suffixIcon: dropdown
-                  ? const Icon(
-                      Icons.keyboard_arrow_down,
-                      size: 19,
-                    )
+                  ? const Icon(Icons.keyboard_arrow_down, size: 19)
                   : null,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 12,
@@ -588,15 +613,11 @@ class _CheckoutTextField extends StatelessWidget {
               fillColor: Colors.white,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),
-                borderSide: const BorderSide(
-                  color: CheckoutView.borderColor,
-                ),
+                borderSide: const BorderSide(color: CheckoutView.borderColor),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),
-                borderSide: const BorderSide(
-                  color: CheckoutView.brown,
-                ),
+                borderSide: const BorderSide(color: CheckoutView.brown),
               ),
             ),
           ),
@@ -662,10 +683,7 @@ class _ProductRow extends StatelessWidget {
           flex: 2,
           child: Text(
             price,
-            style: const TextStyle(
-              fontSize: 10,
-              color: CheckoutView.darkBrown,
-            ),
+            style: const TextStyle(fontSize: 10, color: CheckoutView.darkBrown),
           ),
         ),
 
@@ -673,10 +691,7 @@ class _ProductRow extends StatelessWidget {
           child: Text(
             quantity,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 11,
-              color: CheckoutView.darkBrown,
-            ),
+            style: const TextStyle(fontSize: 11, color: CheckoutView.darkBrown),
           ),
         ),
 
@@ -685,10 +700,7 @@ class _ProductRow extends StatelessWidget {
           child: Text(
             total,
             textAlign: TextAlign.end,
-            style: const TextStyle(
-              fontSize: 10,
-              color: CheckoutView.darkBrown,
-            ),
+            style: const TextStyle(fontSize: 10, color: CheckoutView.darkBrown),
           ),
         ),
       ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:online_shopping/view/checkout_view.dart';
 
 class CartView extends StatefulWidget {
   const CartView({super.key});
@@ -13,64 +14,96 @@ class CartView extends StatefulWidget {
 }
 
 class _CartViewState extends State<CartView> {
+  final TextEditingController _couponController = TextEditingController();
+  bool _couponApplied = false;
+
+  @override
+  void dispose() {
+    _couponController.dispose();
+    super.dispose();
+  }
+
+  void _applyCoupon() {
+    String couponCode = _couponController.text.trim();
+
+    if (couponCode.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter a coupon code')),
+      );
+      return;
+    }
+
+    setState(() {
+      _couponApplied = true;
+    });
+
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Coupon "$couponCode" applied')));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:CartView.backgroundColor,
+      backgroundColor: CartView.backgroundColor,
       appBar: AppBar(
         backgroundColor: const Color(0xFFF0E5D5),
         elevation: 0,
-        title: const Row(children: [
-          Icon(Icons.checkroom_outlined,
-          color: CartView.textColor),
-          SizedBox(width:10),
-          Text('Poshak',
-          style: TextStyle(
-            color: CartView.textColor,
-            fontSize: 23,
-            fontWeight: FontWeight.bold,
-          ),
-          ),
-        ],
+        title: const Row(
+          children: [
+            Icon(Icons.checkroom_outlined, color: CartView.textColor),
+            SizedBox(width: 10),
+            Text(
+              'Poshak',
+              style: TextStyle(
+                color: CartView.textColor,
+                fontSize: 23,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
         ),
         actions: [
-          Icon(Icons.notifications_none,color: CartView.textColor),
-          SizedBox(width:18),
+          Icon(Icons.notifications_none, color: CartView.textColor),
+          SizedBox(width: 18),
           CircleAvatar(
             radius: 17,
             backgroundColor: CartView.primaryColor,
-            child: Text('S',
-            style: TextStyle(color: Colors.white),
-            ),
+            child: Text('S', style: TextStyle(color: Colors.white)),
           ),
           SizedBox(width: 16),
         ],
       ),
-      body: SafeArea(child: SingleChildScrollView(
-        padding: EdgeInsets.all(18),
-        child: Column(crossAxisAlignment:CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Icon(Icons.arrow_back,color: CartView.textColor),
-            SizedBox(width: 12),
-            Text('My Cart', style: TextStyle(
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-              color: CartView.textColor,
-            ),
-            ),
-            Spacer(),
-            Text('2 Items',
-            style:TextStyle(
-              fontSize: 14,
-              color: CartView.primaryColor,
-              fontWeight: FontWeight.w600,
-            ),
-            ),
-          ],
-          ),
-          SizedBox(height: 22),
-         // Product 1
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.arrow_back, color: CartView.textColor),
+                  SizedBox(width: 12),
+                  Text(
+                    'My Cart',
+                    style: TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                      color: CartView.textColor,
+                    ),
+                  ),
+                  Spacer(),
+                  Text(
+                    '2 Items',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: CartView.primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 22),
+              // Product 1
               _productCard(
                 name: "Women's Summer Dress",
                 color: 'White',
@@ -116,17 +149,24 @@ class _CartViewState extends State<CartView> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.local_offer_outlined,
-                        color: CartView.primaryColor),
+                    const Icon(
+                      Icons.local_offer_outlined,
+                      color: CartView.primaryColor,
+                    ),
                     const SizedBox(width: 10),
-                    const Expanded(
-                      child: Text(
-                        'Enter coupon code',
-                        style: TextStyle(color: Colors.grey),
+                    Expanded(
+                      child: TextField(
+                        controller: _couponController,
+                        decoration: const InputDecoration(
+                          hintText: 'Enter coupon code',
+                          hintStyle: TextStyle(color: Colors.grey),
+                          isDense: true,
+                          border: InputBorder.none,
+                        ),
                       ),
                     ),
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: _applyCoupon,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: CartView.primaryColor,
                         foregroundColor: Colors.white,
@@ -163,6 +203,10 @@ class _CartViewState extends State<CartView> {
                     const SizedBox(height: 18),
                     _summaryRow('Subtotal', 'Rs. 3,900'),
                     const SizedBox(height: 12),
+                    if (_couponApplied) ...[
+                      _summaryRow('Coupon Discount', '- Rs. 40'),
+                      const SizedBox(height: 12),
+                    ],
                     _summaryRow('Shipping', 'Rs. 100'),
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 16),
@@ -170,7 +214,7 @@ class _CartViewState extends State<CartView> {
                     ),
                     _summaryRow(
                       'Total',
-                      'Rs. 4,000',
+                      _couponApplied ? 'Rs. 3,960' : 'Rs. 4,000',
                       isTotal: true,
                     ),
                     const SizedBox(height: 20),
@@ -178,7 +222,14 @@ class _CartViewState extends State<CartView> {
                       width: double.infinity,
                       height: 52,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const CheckoutView(),
+                            ),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: CartView.primaryColor,
                           foregroundColor: Colors.white,
@@ -235,11 +286,7 @@ class _CartViewState extends State<CartView> {
               color: imageColor,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
-              icon,
-              size: 42,
-              color: CartView.primaryColor,
-            ),
+            child: Icon(icon, size: 42, color: CartView.primaryColor),
           ),
 
           const SizedBox(width: 12),
@@ -272,10 +319,7 @@ class _CartViewState extends State<CartView> {
                 const SizedBox(height: 7),
                 Text(
                   'Color: $color  |  Size: $size',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -330,19 +374,11 @@ class _CartViewState extends State<CartView> {
         color: CartView.lightBrown,
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Icon(
-        icon,
-        size: 16,
-        color: CartView.textColor,
-      ),
+      child: Icon(icon, size: 16, color: CartView.textColor),
     );
   }
 
-  Widget _summaryRow(
-    String label,
-    String amount, {
-    bool isTotal = false,
-  }) {
+  Widget _summaryRow(String label, String amount, {bool isTotal = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

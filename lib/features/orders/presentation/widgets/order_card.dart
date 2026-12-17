@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
+
 import '../../../../core/utils/formatters.dart';
 import '../../models/order.dart';
+import '../order_detail_page.dart';
 import 'status_chip.dart';
 
 class OrderCard extends StatelessWidget {
@@ -18,7 +20,7 @@ class OrderCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => context.push('/orders/${order.id}'),
+        onTap: () => Get.to(() => OrderDetailPage(orderId: order.id)),
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -29,15 +31,18 @@ class OrderCard extends StatelessWidget {
                 children: [
                   Text(
                     '#${order.orderNumber}',
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   StatusChip(order.status),
                 ],
               ),
               const SizedBox(height: 4),
-              Text('Placed on ${formatDate(order.placedAt)}',
-                  style: theme.textTheme.bodySmall),
+              Text(
+                'Placed on ${formatDate(order.placedAt)}',
+                style: theme.textTheme.bodySmall,
+              ),
               const Divider(height: 24),
               Row(
                 children: [
@@ -55,8 +60,11 @@ class OrderCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(first.name,
-                            maxLines: 1, overflow: TextOverflow.ellipsis),
+                        Text(
+                          first.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         Text(
                           more > 0
                               ? '+ $more more item(s)'
