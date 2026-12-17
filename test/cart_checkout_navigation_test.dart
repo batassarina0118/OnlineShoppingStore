@@ -32,4 +32,17 @@ void main() {
 
     expect(find.byType(CheckoutView), findsOneWidget);
   });
+
+  testWidgets('checkout has Nepal province, district and municipality dropdowns', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: CheckoutView()),
+    );
+
+    expect(find.byType(DropdownButtonFormField<String>), findsNWidgets(3));
+    expect(find.text('Bagmati'), findsOneWidget);
+    expect(find.text('Kathmandu'), findsOneWidget);
+    expect(find.text('Kathmandu Metropolitan'), findsOneWidget);
+  });
 }
