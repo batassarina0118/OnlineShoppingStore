@@ -80,7 +80,7 @@ void main() {
     Get.reset();
   });
 
-  testWidgets('buy now places an order and opens confirmation', (tester) async {
+  testWidgets('buy now goes through checkout and payment', (tester) async {
     Get.reset();
     Get.put<OrderController>(
       OrderController(repository: MockOrderRepository(delay: Duration.zero)),
@@ -97,12 +97,21 @@ void main() {
     await tester.tap(find.text('Buy Now'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Checkout'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Proceed to Payment'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Proceed to Payment'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Payment'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Confirm Payment'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Confirm Payment'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Order Placed!'), findsOneWidget);
-    expect(find.text('Order Confirmed'), findsOneWidget);
-    expect(
-      find.text('Your order has been placed successfully.'),
-      findsOneWidget,
-    );
     expect(find.text('View Order History'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 4));

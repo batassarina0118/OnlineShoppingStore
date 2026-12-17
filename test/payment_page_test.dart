@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:online_shopping/view/cart_view.dart';
 import 'package:online_shopping/view/payment_page.dart';
+import 'package:online_shopping/features/orders/presentation/order_confirmation_page.dart';
 
 void main() {
   testWidgets('checkout proceeds to payment and confirms payment', (
@@ -29,6 +30,6 @@ void main() {
     await tester.tap(confirmPaymentButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Payment Done'), findsOneWidget);
+    expect(find.byType(OrderConfirmationPage), findsOneWidget);
   });
 }

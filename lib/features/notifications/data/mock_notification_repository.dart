@@ -4,6 +4,9 @@ import 'notification_repository.dart';
 class MockNotificationRepository implements NotificationRepository {
   MockNotificationRepository({this.delay = const Duration(milliseconds: 500)});
 
+  static final MockNotificationRepository instance =
+      MockNotificationRepository();
+
   final Duration delay;
 
   final List<AppNotification> _items = [

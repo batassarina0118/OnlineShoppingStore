@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/utils/formatters.dart';
+import '../../notifications/data/mock_notification_repository.dart';
+import '../../notifications/models/app_notification.dart';
 import '../controllers/order_controller.dart';
 import '../models/order.dart';
 import 'widgets/cancel_order_dialog.dart';
@@ -26,6 +28,13 @@ class OrderDetailPage extends StatelessWidget {
 
     try {
       await controller.cancelOrder(order.id, reason: reason);
+      await MockNotificationRepository.instance.add(
+        AppNotification.orderStatusUpdate(
+          orderId: order.id,
+          orderNumber: order.orderNumber,
+          statusLabel: 'Cancelled',
+        ),
+      );
       if (context.mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(const SnackBar(content: Text('Order cancelled.')));

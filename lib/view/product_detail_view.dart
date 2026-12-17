@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../features/orders/controllers/order_controller.dart';
 import '../features/orders/models/order.dart';
-import '../features/orders/presentation/order_confirmation_page.dart';
 import '../model/product.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_nav.dart';
+import 'checkout_view.dart';
 import 'widgets/poshak_navbar.dart';
 import 'widgets/product_image.dart';
 
@@ -136,8 +135,10 @@ class _ProductDetailViewState extends State<ProductDetailView> {
         const Icon(Icons.chevron_right, size: 16),
         _crumb('Women', () => AppNav.toWomen(context)),
         const Icon(Icons.chevron_right, size: 16),
-        _crumb(_product.category,
-            () => AppNav.toCategory(context, _product.category)),
+        _crumb(
+          _product.category,
+          () => AppNav.toCategory(context, _product.category),
+        ),
         const Icon(Icons.chevron_right, size: 16),
         _crumb(_product.name, null),
       ],
@@ -164,13 +165,19 @@ class _ProductDetailViewState extends State<ProductDetailView> {
               borderRadius: BorderRadius.circular(6),
               child: ProductImage(
                 product: _product,
-                overrideColor: Color.lerp(_product.color, Colors.white, i * 0.18),
+                overrideColor: Color.lerp(
+                  _product.color,
+                  Colors.white,
+                  i * 0.18,
+                ),
               ),
             ),
           ),
         ),
     ];
-    return direction == Axis.vertical ? Column(children: items) : Row(children: items);
+    return direction == Axis.vertical
+        ? Column(children: items)
+        : Row(children: items);
   }
 
   Widget _mainImage() {
@@ -180,7 +187,11 @@ class _ProductDetailViewState extends State<ProductDetailView> {
         borderRadius: BorderRadius.circular(12),
         child: ProductImage(
           product: _product,
-          overrideColor: Color.lerp(_product.color, Colors.white, _selectedImage * 0.18),
+          overrideColor: Color.lerp(
+            _product.color,
+            Colors.white,
+            _selectedImage * 0.18,
+          ),
         ),
       ),
     );
@@ -190,24 +201,37 @@ class _ProductDetailViewState extends State<ProductDetailView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(_product.name, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600)),
+        Text(
+          _product.name,
+          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600),
+        ),
         const SizedBox(height: 10),
-        Text('Rs. ${_product.price}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+        Text(
+          'Rs. ${_product.price}',
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+        ),
         const SizedBox(height: 10),
         Row(
           children: [
-            for (int i = 0; i < 4; i++) const Icon(Icons.star, size: 18, color: AppColors.star),
+            for (int i = 0; i < 4; i++)
+              const Icon(Icons.star, size: 18, color: AppColors.star),
             const Icon(Icons.star_half, size: 18, color: AppColors.star),
             const SizedBox(width: 8),
-            Text('${_product.rating}  (${_product.reviews} Reviews)',
-                style: const TextStyle(fontSize: 13, color: AppColors.textGrey)),
+            Text(
+              '${_product.rating}  (${_product.reviews} Reviews)',
+              style: const TextStyle(fontSize: 13, color: AppColors.textGrey),
+            ),
           ],
         ),
         const SizedBox(height: 16),
         const Text(
           'Lightweight and comfortable, perfect for casual outings '
           'and everyday wear. Made with soft, breathable fabric to keep you cool all day long.',
-          style: TextStyle(fontSize: 13, color: AppColors.textGrey, height: 1.5),
+          style: TextStyle(
+            fontSize: 13,
+            color: AppColors.textGrey,
+            height: 1.5,
+          ),
         ),
         const Divider(height: 36),
         Wrap(
@@ -216,15 +240,27 @@ class _ProductDetailViewState extends State<ProductDetailView> {
           children: [_sizeSelector(), _colorSelector()],
         ),
         const SizedBox(height: 20),
-        const Text('Quantity', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+        const Text(
+          'Quantity',
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+        ),
         const SizedBox(height: 8),
         _quantitySelector(),
         const SizedBox(height: 24),
         _buttons(),
         const SizedBox(height: 16),
-        _accordion('Product Details', 'Fabric: soft cotton blend. Machine washable.'),
-        _accordion('Size Guide', 'S = 36, M = 38, L = 40, XL = 42 (chest in inches).'),
-        _accordion('Delivery & Returns', 'Delivery in 3-5 days. Easy returns within 7 days.'),
+        _accordion(
+          'Product Details',
+          'Fabric: soft cotton blend. Machine washable.',
+        ),
+        _accordion(
+          'Size Guide',
+          'S = 36, M = 38, L = 40, XL = 42 (chest in inches).',
+        ),
+        _accordion(
+          'Delivery & Returns',
+          'Delivery in 3-5 days. Easy returns within 7 days.',
+        ),
       ],
     );
   }
@@ -233,7 +269,10 @@ class _ProductDetailViewState extends State<ProductDetailView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Size', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+        const Text(
+          'Size',
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+        ),
         const SizedBox(height: 8),
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -251,7 +290,12 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                   border: Border.all(color: AppColors.border),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(s, style: TextStyle(color: selected ? Colors.white : AppColors.textDark)),
+                child: Text(
+                  s,
+                  style: TextStyle(
+                    color: selected ? Colors.white : AppColors.textDark,
+                  ),
+                ),
               ),
             );
           }).toList(),
@@ -264,7 +308,10 @@ class _ProductDetailViewState extends State<ProductDetailView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Color', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+        const Text(
+          'Color',
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+        ),
         const SizedBox(height: 8),
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -280,7 +327,9 @@ class _ProductDetailViewState extends State<ProductDetailView> {
                     color: _colors[i],
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: _selectedColor == i ? AppColors.brown : AppColors.border,
+                      color: _selectedColor == i
+                          ? AppColors.brown
+                          : AppColors.border,
                       width: _selectedColor == i ? 2 : 1,
                     ),
                   ),
@@ -319,16 +368,13 @@ class _ProductDetailViewState extends State<ProductDetailView> {
   }
 
   Widget _buttons() {
-    final controller = getOrderController();
-
     return Row(
       children: [
         Expanded(
           child: ElevatedButton.icon(
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Added to cart')),
-              );
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(const SnackBar(content: Text('Added to cart')));
             },
             icon: const Icon(Icons.shopping_bag_outlined),
             label: const Text('Add to Cart'),
@@ -336,71 +382,56 @@ class _ProductDetailViewState extends State<ProductDetailView> {
               backgroundColor: AppColors.brown,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 18),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Obx(
-            () => ElevatedButton(
-              onPressed: controller.isPlacing.value
-                  ? null
-                  : () => _buyNow(controller),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.beige,
-                foregroundColor: AppColors.brown,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 18),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              ),
-              child: Text(
-                controller.isPlacing.value ? 'Placing Order...' : 'Buy Now',
+          child: ElevatedButton(
+            onPressed: _buyNow,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.beige,
+              foregroundColor: AppColors.brown,
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
               ),
             ),
+            child: const Text('Buy Now'),
           ),
         ),
       ],
     );
   }
 
-  Future<void> _buyNow(OrderController controller) async {
-    try {
-      final order = await controller.placeOrder(
-        PlaceOrderRequest(
-          items: [
-            OrderItem(
-              productId: _product.name,
-              name: _product.name,
-              imageUrl: _product.image ?? '',
-              size: _selectedSize,
-              color: _colorNames[_selectedColor],
-              unitPrice: _product.price.toDouble(),
-              quantity: _quantity,
-            ),
-          ],
-          address: const ShippingAddress(
-            fullName: 'Samrina Prajapati',
-            phone: '9801234567',
-            province: 'Bagmati',
-            district: 'Kathmandu',
-            municipality: 'Kathmandu Metropolitan',
-            street: 'Ward 3, Lazimpat',
-          ),
-          paymentMethod: PaymentMethod.cod,
-        ),
-      );
+  void _buyNow() {
+    final item = OrderItem(
+      productId: _product.name,
+      name: _product.name,
+      imageUrl: _product.image ?? '',
+      size: _selectedSize,
+      color: _colorNames[_selectedColor],
+      unitPrice: _product.price.toDouble(),
+      quantity: _quantity,
+    );
 
-      if (!mounted) return;
-      Get.to(() => OrderConfirmationPage(orderId: order.id));
-    } catch (error) {
-      if (!mounted) return;
-      Get.snackbar(
-        'Could not place order',
-        error.toString(),
-        snackPosition: SnackPosition.BOTTOM,
-      );
-    }
+    Get.to(
+      () => CheckoutView(
+        orderItems: [item],
+        address: const ShippingAddress(
+          fullName: 'Samrina Prajapati',
+          phone: '9801234567',
+          province: 'Bagmati',
+          district: 'Kathmandu',
+          municipality: 'Kathmandu Metropolitan',
+          street: 'Ward 3, Lazimpat',
+        ),
+      ),
+    );
   }
 
   Widget _accordion(String title, String content) {
@@ -412,11 +443,17 @@ class _ProductDetailViewState extends State<ProductDetailView> {
         tilePadding: EdgeInsets.zero,
         shape: const Border(),
         collapsedShape: const Border(),
-        title: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+        title: Text(
+          title,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
         childrenPadding: const EdgeInsets.only(bottom: 12),
         expandedAlignment: Alignment.centerLeft,
         children: [
-          Text(content, style: const TextStyle(fontSize: 13, color: AppColors.textGrey)),
+          Text(
+            content,
+            style: const TextStyle(fontSize: 13, color: AppColors.textGrey),
+          ),
         ],
       ),
     );

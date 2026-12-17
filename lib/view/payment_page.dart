@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../features/orders/controllers/order_controller.dart';
+import '../features/orders/models/order.dart';
+import '../features/orders/presentation/order_confirmation_page.dart';
+import '../features/notifications/data/mock_notification_repository.dart';
+import '../features/notifications/models/app_notification.dart';
+
 class PaymentPage extends StatefulWidget {
-  const PaymentPage({super.key, this.totalAmount = 'Rs. 4000'});
+  const PaymentPage({
+    super.key,
+    this.totalAmount = 'Rs. 4000',
+    this.orderItems,
+    this.address,
+  });
 
   final String totalAmount;
+  final List<OrderItem>? orderItems;
+  final ShippingAddress? address;
 
   static const Color background = Color(0xFFFAF8F3);
   static const Color brown = Color(0xFF936B46);
@@ -16,6 +29,7 @@ class PaymentPage extends StatefulWidget {
 
 class _PaymentPageState extends State<PaymentPage> {
   String _selectedMethod = 'eSewa';
+  bool _isConfirming = false;
 
   static const _methods = [
     ('eSewa', Icons.account_balance_wallet_outlined, Color(0xFF55A95A)),
@@ -162,7 +176,9 @@ class _PaymentPageState extends State<PaymentPage> {
                                 width: double.infinity,
                                 height: 48,
                                 child: ElevatedButton(
-                                  onPressed: _showPaymentSuccess,
+                                  onPressed: _isConfirming
+                                      ? null
+                                      : _confirmPayment,
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: PaymentPage.brown,
                                     foregroundColor: Colors.white,
@@ -302,32 +318,106 @@ class _PaymentPageState extends State<PaymentPage> {
     );
   }
 
-  void _showPaymentSuccess() {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: PaymentPage.background,
-        icon: const Icon(
-          Icons.check_circle,
-          color: PaymentPage.brown,
-          size: 42,
-        ),
-        title: const Text(
-          'Payment Done',
-          style: TextStyle(color: PaymentPage.darkBrown),
-        ),
-        content: const Text(
-          'Your payment has been completed successfully.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: PaymentPage.darkBrown),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('OK', style: TextStyle(color: PaymentPage.brown)),
+  Future<void> _confirmPayment() async {
+    setState(() {
+      _isConfirming = true;
+    });
+
+    PaymentMethod method = PaymentMethod.esewa;
+    if (_selectedMethod == 'Khalti') {
+      method = PaymentMethod.khalti;
+    } else if (_selectedMethod == 'Fonepay') {
+      method = PaymentMethod.fonepay;
+    } else if (_selectedMethod == 'Cash On Delivery') {
+      method = PaymentMethod.cod;
+    }
+
+    final items =
+        widget.orderItems ??
+        const [
+          OrderItem(
+            productId: 'summer-dress',
+            name: "Women's Summer Sleeveless Dress",
+            size: 'M',
+            color: 'White',
+            unitPrice: 1500,
+            quantity: 1,
           ),
-        ],
-      ),
-    );
+          OrderItem(
+            productId: 'casual-shirt',
+            name: 'Casual Shirt',
+            size: 'L',
+            color: 'Black',
+            unitPrice: 1200,
+            quantity: 2,
+          ),
+        ];
+
+    final address =
+        widget.address ??
+        const ShippingAddress(
+          fullName: 'Samrina Prajapati',
+          phone: '9801234567',
+          province: 'Bagmati',
+          district: 'Kathmandu',
+          municipality: 'Kathmandu Metropolitan',
+          street: 'Ward 3, Lazimpat',
+        );
+
+    try {
+      final order = await getOrderController().placeOrder(
+        PlaceOrderRequest(
+          items: items,
+          address: address,
+          paymentMethod: method,
+        ),
+      );
+
+      await MockNotificationRepository.instance.add(
+        AppNotification.orderConfirmation(
+          orderId: order.id,
+          orderNumber: order.orderNumber,
+        ),
+      );
+      await MockNotificationRepository.instance.add(
+        AppNotification.paymentConfirmation(
+          orderId: order.id,
+          orderNumber: order.orderNumber,
+          method: method.label,
+          success: true,
+        ),
+      );
+      await MockNotificationRepository.instance.add(
+        AppNotification.orderStatusUpdate(
+          orderId: order.id,
+          orderNumber: order.orderNumber,
+          statusLabel: order.status.label,
+        ),
+      );
+      await MockNotificationRepository.instance.add(
+        AppNotification.promotion(
+          title: 'Thanks for shopping',
+          message: 'You can find deals and new arrivals in the store.',
+        ),
+      );
+
+      if (!mounted) return;
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => OrderConfirmationPage(orderId: order.id),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isConfirming = false;
+        });
+      }
+    }
   }
 }

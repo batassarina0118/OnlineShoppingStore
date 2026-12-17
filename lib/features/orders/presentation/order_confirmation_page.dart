@@ -17,20 +17,6 @@ class OrderConfirmationPage extends StatefulWidget {
 
 class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Get.snackbar(
-        'Order Confirmed',
-        'Your order has been placed successfully.',
-        snackPosition: SnackPosition.TOP,
-        backgroundColor: Colors.green,
-        colorText: Colors.white,
-      );
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     final controller = getOrderController();
     final scheme = Theme.of(context).colorScheme;
