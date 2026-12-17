@@ -8,6 +8,7 @@ import 'manage_stock_view.dart';
 import 'manage_orders_view.dart';
 import 'manage_customers_view.dart';
 import 'reports_view.dart';
+import 'admin_settings_view.dart';
 
 class _DrawerItem {
   final String label;
@@ -73,7 +74,8 @@ class AdminDrawer extends StatelessWidget {
       const _DrawerItem('Payments', Icons.payments_outlined, null),
       const _DrawerItem('Coupons', Icons.local_offer_outlined, null),
            _DrawerItem('Reports', Icons.bar_chart, () => const ReportsView()),
-      const _DrawerItem('Settings', Icons.settings_outlined, null),
+           _DrawerItem('Settings', Icons.settings_outlined,
+          () => const AdminSettingsView()),
     ];
 
     return Drawer(
