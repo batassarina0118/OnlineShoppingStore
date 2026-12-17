@@ -56,8 +56,9 @@ class AppNotification {
   }) => AppNotification(
     id: _newId(),
     type: NotificationType.orderConfirmation,
-    title: 'Order placed',
-    message: 'Your order #$orderNumber has been placed successfully.',
+    title: 'Order confirmed',
+    message:
+        'Your order #$orderNumber is confirmed and has been placed successfully.',
     createdAt: DateTime.now(),
     orderId: orderId,
   );
@@ -70,9 +71,9 @@ class AppNotification {
   }) => AppNotification(
     id: _newId(),
     type: NotificationType.paymentConfirmation,
-    title: success ? 'Payment received' : 'Payment failed',
+    title: success ? 'Order confirmed' : 'Payment failed',
     message: success
-        ? 'We received your $method payment for order #$orderNumber.'
+        ? 'Payment received via $method. Order #$orderNumber is confirmed.'
         : 'Your $method payment for order #$orderNumber did not go through.',
     createdAt: DateTime.now(),
     orderId: orderId,
@@ -85,8 +86,12 @@ class AppNotification {
   }) => AppNotification(
     id: _newId(),
     type: NotificationType.orderStatusUpdate,
-    title: 'Order $statusLabel',
-    message: 'Order #$orderNumber is now: $statusLabel.',
+    title: statusLabel == 'Cancelled'
+        ? 'Order status update: Cancelled'
+        : 'Order status update',
+    message: statusLabel == 'Cancelled'
+        ? 'Order #$orderNumber was cancelled.'
+        : 'Order #$orderNumber is now: $statusLabel.',
     createdAt: DateTime.now(),
     orderId: orderId,
   );
