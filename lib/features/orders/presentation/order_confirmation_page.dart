@@ -33,11 +33,12 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage> {
                 Icon(Icons.check_circle, size: 96, color: scheme.primary),
                 const SizedBox(height: 16),
                 Text(
-                  'Order Placed!',
+                  'Order confirmed',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 8),
+                const Text('Order Placed!', textAlign: TextAlign.center),
                 Obx(() {
                   final order = controller.orderById(widget.orderId);
                   if (order == null) {

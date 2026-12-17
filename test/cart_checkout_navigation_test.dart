@@ -7,9 +7,7 @@ void main() {
   testWidgets('proceed to checkout opens the checkout view', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: CartView()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: CartView()));
 
     final checkoutButton = find.text('Proceed to Checkout');
     await tester.ensureVisible(checkoutButton);
@@ -23,9 +21,7 @@ void main() {
   testWidgets(
     'checkout has Nepal province, district and municipality dropdowns',
     (WidgetTester tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(home: CheckoutView()),
-      );
+      await tester.pumpWidget(const MaterialApp(home: CheckoutView()));
 
       expect(find.byType(DropdownButtonFormField<String>), findsNWidgets(3));
       expect(find.text('Bagmati'), findsOneWidget);
