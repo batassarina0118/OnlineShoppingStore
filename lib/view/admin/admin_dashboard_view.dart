@@ -54,7 +54,7 @@ class _AdminDashboardViewState extends State<AdminDashboardView> {
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor: color.withOpacity(0.15),
+                backgroundColor: color.withValues(alpha: 0.15),
                 child: Icon(icon, color: color, size: 20),
               ),
               Column(

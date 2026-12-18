@@ -129,7 +129,7 @@ class _ProductFormViewState extends State<ProductFormView> {
                     const SizedBox(height: 16),
                     _label('Category'),
                     DropdownButtonFormField<int>(
-                      value: _categoryId,
+                      initialValue: _categoryId,
                       decoration: _decoration(
                           'Select category', Icons.category_outlined),
                       items: AdminStore.categories

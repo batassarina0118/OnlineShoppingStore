@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'register_view.dart';
+
 import 'home_view.dart';
 import 'admin/admin_login_view.dart';
+import 'register_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -26,7 +27,9 @@ class _LoginViewState extends State<LoginView> {
         backgroundColor: const Color(0xFFF8EFE8),
         elevation: 0,
         titleSpacing: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
+        iconTheme: const IconThemeData(
+          color: Colors.black87,
+        ), // hamburger color
         title: Row(
           children: const [
             Icon(Icons.checkroom_outlined, color: Colors.black87),
@@ -34,26 +37,30 @@ class _LoginViewState extends State<LoginView> {
             Text(
               "Poshak",
               style: TextStyle(
-                  fontWeight: FontWeight.bold, color: Colors.black87),
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
             ),
           ],
         ),
-        // actions: [
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(Icons.search, color: Colors.black87),
-        //   ),
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(Icons.notifications_none, color: Colors.black87),
-        //   ),
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(Icons.account_circle_outlined,
-        //         color: Colors.black87),
-        //   ),
-        //   const SizedBox(width: 4),
-        // ],
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.search, color: Colors.black87),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.notifications_none, color: Colors.black87),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(
+              Icons.account_circle_outlined,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
 
       body: Center(
@@ -75,8 +82,7 @@ class _LoginViewState extends State<LoginView> {
                 const Center(
                   child: Text(
                     "Welcome Back",
-                    style:
-                        TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -143,8 +149,10 @@ class _LoginViewState extends State<LoginView> {
                           activeColor: brown,
                           onChanged: (v) => setState(() => _remember = v!),
                         ),
-                        const Text("Remember me",
-                            style: TextStyle(fontSize: 12)),
+                        const Text(
+                          "Remember me",
+                          style: TextStyle(fontSize: 12),
+                        ),
                       ],
                     ),
                     TextButton(
@@ -167,7 +175,8 @@ class _LoginViewState extends State<LoginView> {
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const HomeView()),
+                          builder: (context) => const HomeView(),
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -206,17 +215,21 @@ class _LoginViewState extends State<LoginView> {
                         onPressed: () {},
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 14),
+                            horizontal: 8,
+                            vertical: 14,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
-                        icon: const Icon(Icons.g_mobiledata,
-                            size: 28, color: Colors.red),
+                        icon: const Icon(
+                          Icons.g_mobiledata,
+                          size: 28,
+                          color: Colors.red,
+                        ),
                         label: const Text(
                           "Continue with Google",
-                          style:
-                              TextStyle(color: Colors.black87, fontSize: 12),
+                          style: TextStyle(color: Colors.black87, fontSize: 12),
                         ),
                       ),
                     ),
@@ -226,7 +239,9 @@ class _LoginViewState extends State<LoginView> {
                         onPressed: () {},
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 14),
+                            horizontal: 8,
+                            vertical: 14,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -234,8 +249,7 @@ class _LoginViewState extends State<LoginView> {
                         icon: const Icon(Icons.facebook, color: Colors.blue),
                         label: const Text(
                           "Continue with Facebook",
-                          style:
-                              TextStyle(color: Colors.black87, fontSize: 12),
+                          style: TextStyle(color: Colors.black87, fontSize: 12),
                         ),
                       ),
                     ),
@@ -254,13 +268,16 @@ class _LoginViewState extends State<LoginView> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => const RegisterView()),
+                              builder: (context) => const RegisterView(),
+                            ),
                           );
                         },
                         child: const Text(
                           "Sign Up",
                           style: TextStyle(
-                              color: brown, fontWeight: FontWeight.bold),
+                            color: brown,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],

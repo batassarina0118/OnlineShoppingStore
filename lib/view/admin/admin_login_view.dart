@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../utils/validators.dart';
 import 'admin_dashboard_view.dart';
 import 'admin_theme.dart';
@@ -56,9 +57,13 @@ class _AdminLoginViewState extends State<AdminLoginView> {
           children: [
             Icon(Icons.checkroom_outlined, color: Colors.black87),
             SizedBox(width: 6),
-            Text('Poshak Admin',
-                style: TextStyle(
-                    fontWeight: FontWeight.bold, color: Colors.black87)),
+            Text(
+              'Poshak Admin',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
           ],
         ),
       ),
@@ -84,25 +89,37 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Center(
-                      child: Icon(Icons.admin_panel_settings_outlined,
-                          size: 48, color: kAdminBrown),
+                      child: Icon(
+                        Icons.admin_panel_settings_outlined,
+                        size: 48,
+                        color: kAdminBrown,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     const Center(
-                      child: Text('Admin Login',
-                          style: TextStyle(
-                              fontSize: 26, fontWeight: FontWeight.bold)),
+                      child: Text(
+                        'Admin Login',
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 6),
                     const Center(
-                      child: Text('Sign in to manage the Poshak store',
-                          style:
-                              TextStyle(fontSize: 13, color: Colors.black54)),
+                      child: Text(
+                        'Sign in to manage the Poshak store',
+                        style: TextStyle(fontSize: 13, color: Colors.black54),
+                      ),
                     ),
                     const SizedBox(height: 24),
-                    const Text('Email Address',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 13)),
+                    const Text(
+                      'Email Address',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     TextFormField(
                       controller: _email,
@@ -112,13 +129,18 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                         hintText: 'Enter your email',
                         prefixIcon: const Icon(Icons.mail_outline),
                         border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text('Password',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 13)),
+                    const Text(
+                      'Password',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     TextFormField(
                       controller: _password,
@@ -128,14 +150,16 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                         hintText: 'Enter your password',
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
-                          icon: Icon(_obscure
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined),
-                          onPressed: () =>
-                              setState(() => _obscure = !_obscure),
+                          icon: Icon(
+                            _obscure
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                          ),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                         border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -148,10 +172,13 @@ class _AdminLoginViewState extends State<AdminLoginView> {
                           backgroundColor: kAdminBrown,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
-                        child: const Text('Login',
-                            style: TextStyle(fontSize: 16)),
+                        child: const Text(
+                          'Login',
+                          style: TextStyle(fontSize: 16),
+                        ),
                       ),
                     ),
                   ],

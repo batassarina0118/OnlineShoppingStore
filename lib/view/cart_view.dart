@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import 'notification_view.dart';
+
 import 'package:online_shopping/view/checkout_view.dart';
 
 class CartView extends StatefulWidget {
@@ -63,7 +66,16 @@ class _CartViewState extends State<CartView> {
           ],
         ),
         actions: [
-          Icon(Icons.notifications_none, color: CartView.textColor),
+          IconButton(
+            tooltip: 'Notifications',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationView()),
+              );
+            },
+            icon: Icon(Icons.notifications_none, color: CartView.textColor),
+          ),
           SizedBox(width: 18),
           CircleAvatar(
             radius: 17,
@@ -81,8 +93,6 @@ class _CartViewState extends State<CartView> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.arrow_back, color: CartView.textColor),
-                  SizedBox(width: 12),
                   Text(
                     'My Cart',
                     style: TextStyle(

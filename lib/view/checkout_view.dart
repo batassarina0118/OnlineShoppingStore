@@ -3,6 +3,7 @@ import 'package:online_shopping/view/payment_page.dart';
 
 import '../core/nepal_addresses.dart';
 import '../features/orders/models/order.dart';
+import 'notification_view.dart';
 
 class CheckoutView extends StatefulWidget {
   const CheckoutView({super.key, this.orderItems, this.address});
@@ -52,8 +53,7 @@ class _CheckoutViewState extends State<CheckoutView> {
     super.initState();
     province = widget.address?.province ?? 'Bagmati';
     district = widget.address?.district ?? 'Kathmandu';
-    municipality =
-        widget.address?.municipality ?? 'Kathmandu Metropolitan';
+    municipality = widget.address?.municipality ?? 'Kathmandu Metropolitan';
     fullName = widget.address?.fullName ?? 'Samrina Prajapati';
     phone = widget.address?.phone ?? '9801234567';
     street = widget.address?.street ?? 'Ward 3, Lazimpat';
@@ -73,15 +73,14 @@ class _CheckoutViewState extends State<CheckoutView> {
     }
   }
 
-  ShippingAddress get checkoutAddress =>
-      ShippingAddress(
-        fullName: fullName,
-        phone: phone,
-        province: province,
-        district: district,
-        municipality: municipality,
-        street: street,
-      );
+  ShippingAddress get checkoutAddress => ShippingAddress(
+    fullName: fullName,
+    phone: phone,
+    province: province,
+    district: district,
+    municipality: municipality,
+    street: street,
+  );
 
   List<OrderItem> get checkoutItems =>
       widget.orderItems ?? CheckoutView.defaultItems;
@@ -90,8 +89,7 @@ class _CheckoutViewState extends State<CheckoutView> {
       nepalDistrictsByProvince[province] ?? const <String>[];
 
   List<String> get municipalityOptions {
-    final configured =
-        nepalMunicipalitiesByDistrict[district];
+    final configured = nepalMunicipalitiesByDistrict[district];
     if (configured != null) return configured;
     return <String>[
       '$district Municipality',
@@ -147,168 +145,82 @@ class _CheckoutViewState extends State<CheckoutView> {
 
                         const SizedBox(height: 22),
 
-                        // SHIPPING ADDRESS
-                        _sectionTitle('1', 'Shipping Address'),
-
-                        const SizedBox(height: 16),
-
                         _formCard(
                           child: Column(
                             children: [
                               _CheckoutTextField(
-                                label: 'Full Name *',
-                                hint: 'Enter your full name',
-                                initialValue: fullName,
-                                onChanged: (value) => fullName = value,
-                              ),
-
-                              const SizedBox(height: 15),
-
-                              _CheckoutTextField(
-                                label: 'Phone Number *',
-                                hint: '+977 98XXXXXXXX',
+                                label: '',
+                                hint: 'Phone number',
                                 initialValue: phone,
                                 onChanged: (value) => phone = value,
+                                showLabel: false,
                               ),
-
-                              const SizedBox(height: 15),
-
-                              LayoutBuilder(
-                                builder: (context, constraints) {
-                                  if (constraints.maxWidth < 450) {
-                                    return Column(
-                                      children: [
-                                        _CheckoutDropdownField(
-                                          label: 'Province *',
-                                          hint: 'Select Province',
-                                          value: province,
-                                          items: nepalDistrictsByProvince.keys
-                                              .toList(),
-                                          onChanged: (value) {
-                                            setState(() {
-                                              province = value;
-                                              district = districtOptions.first;
-                                              municipality =
-                                                  municipalityOptions.first;
-                                            });
-                                          },
-                                        ),
-                                        const SizedBox(height: 15),
-                                        _CheckoutDropdownField(
-                                          label: 'District *',
-                                          hint: 'Select district',
-                                          value: district,
-                                          items: districtOptions,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              district = value;
-                                              municipality =
-                                                  municipalityOptions.first;
-                                            });
-                                          },
-                                        ),
-                                      ],
-                                    );
-                                  }
-
-                                  return Row(
-                                    children: [
-                                      Expanded(
-                                        child: _CheckoutDropdownField(
-                                          label: 'Province *',
-                                          hint: 'Select Province',
-                                          value: province,
-                                          items: nepalDistrictsByProvince.keys
-                                              .toList(),
-                                          onChanged: (value) {
-                                            setState(() {
-                                              province = value;
-                                              district = districtOptions.first;
-                                              municipality =
-                                                  municipalityOptions.first;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                      const SizedBox(width: 15),
-                                      Expanded(
-                                        child: _CheckoutDropdownField(
-                                          label: 'District *',
-                                          hint: 'Select district',
-                                          value: district,
-                                          items: districtOptions,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              district = value;
-                                              municipality =
-                                                  municipalityOptions.first;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                },
+                              const SizedBox(height: 12),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: _CheckoutDropdownField(
+                                      label: 'Province *',
+                                      hint: 'Select Province',
+                                      value: province,
+                                      items: nepalDistrictsByProvince.keys
+                                          .toList(),
+                                      onChanged: (value) {
+                                        setState(() {
+                                          province = value;
+                                          district = districtOptions.first;
+                                          municipality =
+                                              municipalityOptions.first;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: _CheckoutDropdownField(
+                                      label: 'District *',
+                                      hint: 'Select district',
+                                      value: district,
+                                      items: districtOptions,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          district = value;
+                                          municipality =
+                                              municipalityOptions.first;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
-
                               const SizedBox(height: 15),
-
-                              LayoutBuilder(
-                                builder: (context, constraints) {
-                                  if (constraints.maxWidth < 450) {
-                                    return Column(
-                                      children: [
-                                        _CheckoutDropdownField(
-                                          label: 'Municipality *',
-                                          hint: 'Select municipality',
-                                          value: municipality,
-                                          items: municipalityOptions,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              municipality = value;
-                                            });
-                                          },
-                                        ),
-                                        const SizedBox(height: 15),
-                                        _CheckoutTextField(
-                                          label: 'Street Address *',
-                                          hint:
-                                              'House number, street, ward no.',
-                                          initialValue: street,
-                                          onChanged: (value) => street = value,
-                                        ),
-                                      ],
-                                    );
-                                  }
-
-                                  return Row(
-                                    children: [
-                                      Expanded(
-                                        child: _CheckoutDropdownField(
-                                          label: 'Municipality *',
-                                          hint: 'Select municipality',
-                                          value: municipality,
-                                          items: municipalityOptions,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              municipality = value;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                      const SizedBox(width: 15),
-                                      Expanded(
-                                        child: _CheckoutTextField(
-                                          label: 'Street Address *',
-                                          hint:
-                                              'House number, street, ward no.',
-                                          initialValue: street,
-                                          onChanged: (value) => street = value,
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                },
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: _CheckoutDropdownField(
+                                      label: 'Municipality *',
+                                      hint: 'Select municipality',
+                                      value: municipality,
+                                      items: municipalityOptions,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          municipality = value;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: _CheckoutTextField(
+                                      label: 'Street Address *',
+                                      hint: 'House number, street, ward no.',
+                                      initialValue: street,
+                                      onChanged: (value) => street = value,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -551,10 +463,19 @@ class _CheckoutViewState extends State<CheckoutView> {
               const SizedBox(width: 8),
 
               // NOTIFICATION
-              const Icon(
-                Icons.notifications_none,
-                color: CheckoutView.brown,
-                size: 24,
+              IconButton(
+                tooltip: 'Notifications',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const NotificationView()),
+                  );
+                },
+                icon: const Icon(
+                  Icons.notifications_none,
+                  color: CheckoutView.brown,
+                  size: 24,
+                ),
               ),
 
               const SizedBox(width: 16),
@@ -697,12 +618,14 @@ class _CheckoutTextField extends StatelessWidget {
   final String hint;
   final String? initialValue;
   final ValueChanged<String>? onChanged;
+  final bool showLabel;
 
   const _CheckoutTextField({
     required this.label,
     required this.hint,
     this.initialValue,
     this.onChanged,
+    this.showLabel = true,
   });
 
   @override
@@ -710,16 +633,17 @@ class _CheckoutTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: CheckoutView.darkBrown,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
+        if (showLabel) ...[
+          Text(
+            label,
+            style: const TextStyle(
+              color: CheckoutView.darkBrown,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-        ),
-
-        const SizedBox(height: 7),
+          const SizedBox(height: 7),
+        ],
 
         SizedBox(
           height: 42,
@@ -799,8 +723,7 @@ class _CheckoutDropdownField extends StatelessWidget {
               fillColor: Colors.white,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),
-                borderSide:
-                    const BorderSide(color: CheckoutView.borderColor),
+                borderSide: const BorderSide(color: CheckoutView.borderColor),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(6),

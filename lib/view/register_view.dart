@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'home_view.dart'; 
+
+import 'home_view.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -39,15 +40,15 @@ class _RegisterViewState extends State<RegisterView> {
             prefixIcon: Icon(icon),
             suffixIcon: isPassword
                 ? IconButton(
-                    icon: Icon(obscure
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined),
+                    icon: Icon(
+                      obscure
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                    ),
                     onPressed: onToggle,
                   )
                 : null,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
           ),
         ),
       ],
@@ -69,7 +70,9 @@ class _RegisterViewState extends State<RegisterView> {
             Text(
               "Poshak",
               style: TextStyle(
-                  fontWeight: FontWeight.bold, color: Colors.black87),
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
             ),
           ],
         ),
@@ -93,8 +96,7 @@ class _RegisterViewState extends State<RegisterView> {
                 children: [
                   const Text(
                     'Create Your Account',
-                    style: TextStyle(
-                        fontSize: 26, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 6),
                   const Text(
@@ -173,11 +175,12 @@ class _RegisterViewState extends State<RegisterView> {
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
-                    onPressed: () {
+                      onPressed: () {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => const HomeView()),
+                            builder: (context) => const HomeView(),
+                          ),
                         );
                       },
                       style: ElevatedButton.styleFrom(
@@ -187,8 +190,10 @@ class _RegisterViewState extends State<RegisterView> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-                      child: const Text('Create Account',
-                          style: TextStyle(fontSize: 16)),
+                      child: const Text(
+                        'Create Account',
+                        style: TextStyle(fontSize: 16),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -201,8 +206,7 @@ class _RegisterViewState extends State<RegisterView> {
                         padding: EdgeInsets.symmetric(horizontal: 8),
                         child: Text(
                           'or continue with',
-                          style:
-                              TextStyle(fontSize: 12, color: Colors.black54),
+                          style: TextStyle(fontSize: 12, color: Colors.black54),
                         ),
                       ),
                       Expanded(child: Divider()),
@@ -221,10 +225,15 @@ class _RegisterViewState extends State<RegisterView> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          icon: const Icon(Icons.g_mobiledata,
-                              size: 28, color: Colors.red),
-                          label: const Text('Google',
-                              style: TextStyle(color: Colors.black87)),
+                          icon: const Icon(
+                            Icons.g_mobiledata,
+                            size: 28,
+                            color: Colors.red,
+                          ),
+                          label: const Text(
+                            'Google',
+                            style: TextStyle(color: Colors.black87),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -238,8 +247,10 @@ class _RegisterViewState extends State<RegisterView> {
                             ),
                           ),
                           icon: const Icon(Icons.facebook, color: Colors.blue),
-                          label: const Text('Facebook',
-                              style: TextStyle(color: Colors.black87)),
+                          label: const Text(
+                            'Facebook',
+                            style: TextStyle(color: Colors.black87),
+                          ),
                         ),
                       ),
                     ],
@@ -256,7 +267,9 @@ class _RegisterViewState extends State<RegisterView> {
                         child: const Text(
                           'Login',
                           style: TextStyle(
-                              fontWeight: FontWeight.bold, color: brown),
+                            fontWeight: FontWeight.bold,
+                            color: brown,
+                          ),
                         ),
                       ),
                     ],

@@ -64,7 +64,7 @@ class _ManageOrdersViewState extends State<ManageOrdersView> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
@@ -234,7 +234,7 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
             children: [
               _section('Order Status', [
                 DropdownButtonFormField<OrderStatus>(
-                  value: _order.status,
+                  initialValue: _order.status,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8)),
