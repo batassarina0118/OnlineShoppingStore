@@ -70,6 +70,8 @@ class AdminDrawer extends StatelessWidget {
           () => const ManageStockView()),
       _DrawerItem('Orders', Icons.receipt_long_outlined,
           () => const ManageOrdersView()),
+            const _DrawerItem('Payments', Icons.payments_outlined, null),
+      const _DrawerItem('Coupons', Icons.local_offer_outlined, null),    
       _DrawerItem('Customers', Icons.people_outline,
           () => const ManageCustomersView()),
       _DrawerItem('Reports', Icons.bar_chart, () => const ReportsView()),
