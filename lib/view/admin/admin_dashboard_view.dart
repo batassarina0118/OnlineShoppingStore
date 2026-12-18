@@ -5,6 +5,8 @@ import 'admin_theme.dart';
 import 'manage_categories_view.dart';
 import 'manage_stock_view.dart';
 import 'product_form_view.dart';
+import '../../model/admin_settings_model.dart';
+
 
 class AdminDashboardView extends StatefulWidget {
   const AdminDashboardView({super.key});
@@ -14,7 +16,7 @@ class AdminDashboardView extends StatefulWidget {
 }
 
 class _AdminDashboardViewState extends State<AdminDashboardView> {
-  static const int lowLimit = 5;
+    int get lowLimit => AdminSettings.lowStockLimit;
 
   // Open a page, then refresh the numbers when we come back
   Future<void> _open(Widget page) async {
