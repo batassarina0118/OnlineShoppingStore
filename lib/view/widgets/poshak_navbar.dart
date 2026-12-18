@@ -130,7 +130,7 @@ class _PoshakNavBarState extends State<PoshakNavBar> {
     return const CircleAvatar(
       radius: 16,
       backgroundColor: AppColors.brown,
-      child: Text('P', style: TextStyle(color: Colors.white, fontSize: 14)),
+      child: Text('S', style: TextStyle(color: Colors.white, fontSize: 14)),
     );
   }
 
