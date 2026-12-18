@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-//import 'home_view.dart'; 
+import 'home_view.dart'; 
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -173,7 +173,13 @@ class _RegisterViewState extends State<RegisterView> {
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: () {},
+                    onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const HomeView()),
+                        );
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: brown,
                         foregroundColor: Colors.white,

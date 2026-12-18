@@ -43,6 +43,21 @@ class OrderCard extends StatelessWidget {
                 'Placed on ${formatDate(order.placedAt)}',
                 style: theme.textTheme.bodySmall,
               ),
+              if (order.status == OrderStatus.cancelled) ...[
+                const SizedBox(height: 8),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.errorContainer,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    'Order status update: Cancelled',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
               const Divider(height: 24),
               Row(
                 children: [

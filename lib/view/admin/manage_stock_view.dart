@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../model/admin_catalog_model.dart';
+import '../../model/admin_settings_model.dart';
 import 'admin_theme.dart';
 
 class ManageStockView extends StatefulWidget {
@@ -10,7 +11,7 @@ class ManageStockView extends StatefulWidget {
 }
 
 class _ManageStockViewState extends State<ManageStockView> {
-  static const int lowLimit = 5;
+   int get lowLimit => AdminSettings.lowStockLimit;
   bool _lowOnly = false;
 
   Future<void> _setStock(AdminProduct p) async {

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:online_shopping/view/payment_page.dart';
 
+import '../core/nepal_addresses.dart';
 import '../features/orders/models/order.dart';
 
-class CheckoutView extends StatelessWidget {
+class CheckoutView extends StatefulWidget {
   const CheckoutView({super.key, this.orderItems, this.address});
 
   final List<OrderItem>? orderItems;
@@ -34,23 +35,75 @@ class CheckoutView extends StatelessWidget {
     ),
   ];
 
+  @override
+  State<CheckoutView> createState() => _CheckoutViewState();
+}
+
+class _CheckoutViewState extends State<CheckoutView> {
+  late String province;
+  late String district;
+  late String municipality;
+  late String fullName;
+  late String phone;
+  late String street;
+
+  @override
+  void initState() {
+    super.initState();
+    province = widget.address?.province ?? 'Bagmati';
+    district = widget.address?.district ?? 'Kathmandu';
+    municipality =
+        widget.address?.municipality ?? 'Kathmandu Metropolitan';
+    fullName = widget.address?.fullName ?? 'Samrina Prajapati';
+    phone = widget.address?.phone ?? '9801234567';
+    street = widget.address?.street ?? 'Ward 3, Lazimpat';
+
+    if (!nepalDistrictsByProvince[province]!.contains(district)) {
+      district = nepalDistrictsByProvince[province]!.first;
+    }
+    final municipalities =
+        nepalMunicipalitiesByDistrict[district] ??
+        <String>[
+          '$district Municipality',
+          '$district Sub-Metropolitan',
+          '$district Rural Municipality',
+        ];
+    if (!municipalities.contains(municipality)) {
+      municipality = municipalities.first;
+    }
+  }
+
   ShippingAddress get checkoutAddress =>
-      address ??
-      const ShippingAddress(
-        fullName: 'Samrina Prajapati',
-        phone: '9801234567',
-        province: 'Bagmati',
-        district: 'Kathmandu',
-        municipality: 'Kathmandu Metropolitan',
-        street: 'Ward 3, Lazimpat',
+      ShippingAddress(
+        fullName: fullName,
+        phone: phone,
+        province: province,
+        district: district,
+        municipality: municipality,
+        street: street,
       );
 
-  List<OrderItem> get checkoutItems => orderItems ?? defaultItems;
+  List<OrderItem> get checkoutItems =>
+      widget.orderItems ?? CheckoutView.defaultItems;
+
+  List<String> get districtOptions =>
+      nepalDistrictsByProvince[province] ?? const <String>[];
+
+  List<String> get municipalityOptions {
+    final configured =
+        nepalMunicipalitiesByDistrict[district];
+    if (configured != null) return configured;
+    return <String>[
+      '$district Municipality',
+      '$district Sub-Metropolitan',
+      '$district Rural Municipality',
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: CheckoutView.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -74,7 +127,7 @@ class CheckoutView extends StatelessWidget {
                               },
                               icon: const Icon(
                                 Icons.arrow_back,
-                                color: darkBrown,
+                                color: CheckoutView.darkBrown,
                                 size: 21,
                               ),
                               padding: EdgeInsets.zero,
@@ -86,7 +139,7 @@ class CheckoutView extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 21,
                                 fontWeight: FontWeight.bold,
-                                color: darkBrown,
+                                color: CheckoutView.darkBrown,
                               ),
                             ),
                           ],
@@ -102,16 +155,20 @@ class CheckoutView extends StatelessWidget {
                         _formCard(
                           child: Column(
                             children: [
-                              const _CheckoutTextField(
+                              _CheckoutTextField(
                                 label: 'Full Name *',
                                 hint: 'Enter your full name',
+                                initialValue: fullName,
+                                onChanged: (value) => fullName = value,
                               ),
 
                               const SizedBox(height: 15),
 
-                              const _CheckoutTextField(
+                              _CheckoutTextField(
                                 label: 'Phone Number *',
                                 hint: '+977 98XXXXXXXX',
+                                initialValue: phone,
+                                onChanged: (value) => phone = value,
                               ),
 
                               const SizedBox(height: 15),
@@ -119,38 +176,74 @@ class CheckoutView extends StatelessWidget {
                               LayoutBuilder(
                                 builder: (context, constraints) {
                                   if (constraints.maxWidth < 450) {
-                                    return const Column(
+                                    return Column(
                                       children: [
-                                        _CheckoutTextField(
+                                        _CheckoutDropdownField(
                                           label: 'Province *',
                                           hint: 'Select Province',
-                                          dropdown: true,
+                                          value: province,
+                                          items: nepalDistrictsByProvince.keys
+                                              .toList(),
+                                          onChanged: (value) {
+                                            setState(() {
+                                              province = value;
+                                              district = districtOptions.first;
+                                              municipality =
+                                                  municipalityOptions.first;
+                                            });
+                                          },
                                         ),
-                                        SizedBox(height: 15),
-                                        _CheckoutTextField(
+                                        const SizedBox(height: 15),
+                                        _CheckoutDropdownField(
                                           label: 'District *',
                                           hint: 'Select district',
-                                          dropdown: true,
+                                          value: district,
+                                          items: districtOptions,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              district = value;
+                                              municipality =
+                                                  municipalityOptions.first;
+                                            });
+                                          },
                                         ),
                                       ],
                                     );
                                   }
 
-                                  return const Row(
+                                  return Row(
                                     children: [
                                       Expanded(
-                                        child: _CheckoutTextField(
+                                        child: _CheckoutDropdownField(
                                           label: 'Province *',
                                           hint: 'Select Province',
-                                          dropdown: true,
+                                          value: province,
+                                          items: nepalDistrictsByProvince.keys
+                                              .toList(),
+                                          onChanged: (value) {
+                                            setState(() {
+                                              province = value;
+                                              district = districtOptions.first;
+                                              municipality =
+                                                  municipalityOptions.first;
+                                            });
+                                          },
                                         ),
                                       ),
-                                      SizedBox(width: 15),
+                                      const SizedBox(width: 15),
                                       Expanded(
-                                        child: _CheckoutTextField(
+                                        child: _CheckoutDropdownField(
                                           label: 'District *',
                                           hint: 'Select district',
-                                          dropdown: true,
+                                          value: district,
+                                          items: districtOptions,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              district = value;
+                                              municipality =
+                                                  municipalityOptions.first;
+                                            });
+                                          },
                                         ),
                                       ),
                                     ],
@@ -163,38 +256,54 @@ class CheckoutView extends StatelessWidget {
                               LayoutBuilder(
                                 builder: (context, constraints) {
                                   if (constraints.maxWidth < 450) {
-                                    return const Column(
+                                    return Column(
                                       children: [
-                                        _CheckoutTextField(
+                                        _CheckoutDropdownField(
                                           label: 'Municipality *',
                                           hint: 'Select municipality',
-                                          dropdown: true,
+                                          value: municipality,
+                                          items: municipalityOptions,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              municipality = value;
+                                            });
+                                          },
                                         ),
-                                        SizedBox(height: 15),
+                                        const SizedBox(height: 15),
                                         _CheckoutTextField(
                                           label: 'Street Address *',
                                           hint:
                                               'House number, street, ward no.',
+                                          initialValue: street,
+                                          onChanged: (value) => street = value,
                                         ),
                                       ],
                                     );
                                   }
 
-                                  return const Row(
+                                  return Row(
                                     children: [
                                       Expanded(
-                                        child: _CheckoutTextField(
+                                        child: _CheckoutDropdownField(
                                           label: 'Municipality *',
                                           hint: 'Select municipality',
-                                          dropdown: true,
+                                          value: municipality,
+                                          items: municipalityOptions,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              municipality = value;
+                                            });
+                                          },
                                         ),
                                       ),
-                                      SizedBox(width: 15),
+                                      const SizedBox(width: 15),
                                       Expanded(
                                         child: _CheckoutTextField(
                                           label: 'Street Address *',
                                           hint:
                                               'House number, street, ward no.',
+                                          initialValue: street,
+                                          onChanged: (value) => street = value,
                                         ),
                                       ),
                                     ],
@@ -223,7 +332,7 @@ class CheckoutView extends StatelessWidget {
                                       'Product',
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        color: darkBrown,
+                                        color: CheckoutView.darkBrown,
                                         fontSize: 12,
                                       ),
                                     ),
@@ -234,7 +343,7 @@ class CheckoutView extends StatelessWidget {
                                       'Price',
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        color: darkBrown,
+                                        color: CheckoutView.darkBrown,
                                         fontSize: 12,
                                       ),
                                     ),
@@ -245,7 +354,7 @@ class CheckoutView extends StatelessWidget {
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        color: darkBrown,
+                                        color: CheckoutView.darkBrown,
                                         fontSize: 12,
                                       ),
                                     ),
@@ -257,7 +366,7 @@ class CheckoutView extends StatelessWidget {
                                       textAlign: TextAlign.end,
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        color: darkBrown,
+                                        color: CheckoutView.darkBrown,
                                         fontSize: 12,
                                       ),
                                     ),
@@ -331,7 +440,7 @@ class CheckoutView extends StatelessWidget {
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: brown,
+                              backgroundColor: CheckoutView.brown,
                               foregroundColor: Colors.white,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
@@ -382,7 +491,11 @@ class CheckoutView extends StatelessWidget {
 
           return Row(
             children: [
-              const Icon(Icons.checkroom_outlined, color: brown, size: 25),
+              const Icon(
+                Icons.checkroom_outlined,
+                color: CheckoutView.brown,
+                size: 25,
+              ),
 
               const SizedBox(width: 7),
 
@@ -391,7 +504,7 @@ class CheckoutView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: darkBrown,
+                  color: CheckoutView.darkBrown,
                 ),
               ),
 
@@ -409,10 +522,10 @@ class CheckoutView extends StatelessWidget {
                       prefixIcon: const Icon(
                         Icons.search,
                         size: 18,
-                        color: brown,
+                        color: CheckoutView.brown,
                       ),
                       filled: true,
-                      fillColor: background,
+                      fillColor: CheckoutView.background,
                       contentPadding: EdgeInsets.zero,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20),
@@ -428,20 +541,28 @@ class CheckoutView extends StatelessWidget {
                   onPressed: () {
                     _showSearchDialog(context);
                   },
-                  icon: const Icon(Icons.search, color: brown, size: 25),
+                  icon: const Icon(
+                    Icons.search,
+                    color: CheckoutView.brown,
+                    size: 25,
+                  ),
                 ),
 
               const SizedBox(width: 8),
 
               // NOTIFICATION
-              const Icon(Icons.notifications_none, color: brown, size: 24),
+              const Icon(
+                Icons.notifications_none,
+                color: CheckoutView.brown,
+                size: 24,
+              ),
 
               const SizedBox(width: 16),
 
               // PROFILE
               const CircleAvatar(
                 radius: 16,
-                backgroundColor: brown,
+                backgroundColor: CheckoutView.brown,
                 child: Text(
                   'S',
                   style: TextStyle(color: Colors.white, fontSize: 13),
@@ -461,16 +582,16 @@ class CheckoutView extends StatelessWidget {
       context: context,
       builder: (context) {
         return AlertDialog(
-          backgroundColor: background,
+          backgroundColor: CheckoutView.background,
           title: const Text(
             'Search Products',
-            style: TextStyle(color: darkBrown),
+            style: TextStyle(color: CheckoutView.darkBrown),
           ),
           content: const TextField(
             autofocus: true,
             decoration: InputDecoration(
               hintText: 'Search for clothes, brands...',
-              prefixIcon: Icon(Icons.search, color: brown),
+              prefixIcon: Icon(Icons.search, color: CheckoutView.brown),
               border: OutlineInputBorder(),
             ),
           ),
@@ -479,7 +600,10 @@ class CheckoutView extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('Close', style: TextStyle(color: brown)),
+              child: const Text(
+                'Close',
+                style: TextStyle(color: CheckoutView.brown),
+              ),
             ),
           ],
         );
@@ -494,7 +618,7 @@ class CheckoutView extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 12,
-          backgroundColor: brown,
+          backgroundColor: CheckoutView.brown,
           child: Text(
             number,
             style: const TextStyle(
@@ -508,7 +632,7 @@ class CheckoutView extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            color: darkBrown,
+            color: CheckoutView.darkBrown,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
@@ -526,7 +650,7 @@ class CheckoutView extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: borderColor),
+        border: Border.all(color: CheckoutView.borderColor),
       ),
       child: child,
     );
@@ -544,7 +668,7 @@ class CheckoutView extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 12,
-              color: darkBrown,
+              color: CheckoutView.darkBrown,
               fontWeight: bold ? FontWeight.bold : FontWeight.normal,
             ),
           ),
@@ -556,7 +680,7 @@ class CheckoutView extends StatelessWidget {
             textAlign: TextAlign.end,
             style: TextStyle(
               fontSize: 13,
-              color: darkBrown,
+              color: CheckoutView.darkBrown,
               fontWeight: bold ? FontWeight.bold : FontWeight.normal,
             ),
           ),
@@ -571,12 +695,14 @@ class CheckoutView extends StatelessWidget {
 class _CheckoutTextField extends StatelessWidget {
   final String label;
   final String hint;
-  final bool dropdown;
+  final String? initialValue;
+  final ValueChanged<String>? onChanged;
 
   const _CheckoutTextField({
     required this.label,
     required this.hint,
-    this.dropdown = false,
+    this.initialValue,
+    this.onChanged,
   });
 
   @override
@@ -597,14 +723,12 @@ class _CheckoutTextField extends StatelessWidget {
 
         SizedBox(
           height: 42,
-          child: TextField(
-            readOnly: dropdown,
+          child: TextFormField(
+            initialValue: initialValue,
+            onChanged: onChanged,
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: const TextStyle(color: Colors.grey, fontSize: 11),
-              suffixIcon: dropdown
-                  ? const Icon(Icons.keyboard_arrow_down, size: 19)
-                  : null,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 12,
                 vertical: 10,
@@ -620,6 +744,77 @@ class _CheckoutTextField extends StatelessWidget {
                 borderSide: const BorderSide(color: CheckoutView.brown),
               ),
             ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CheckoutDropdownField extends StatelessWidget {
+  final String label;
+  final String hint;
+  final String value;
+  final List<String> items;
+  final ValueChanged<String> onChanged;
+
+  const _CheckoutDropdownField({
+    required this.label,
+    required this.hint,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            color: CheckoutView.darkBrown,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 7),
+        SizedBox(
+          height: 42,
+          child: DropdownButtonFormField<String>(
+            initialValue: items.contains(value) ? value : items.first,
+            isExpanded: true,
+            onChanged: (selected) {
+              if (selected != null) onChanged(selected);
+            },
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: const TextStyle(color: Colors.grey, fontSize: 11),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
+              ),
+              filled: true,
+              fillColor: Colors.white,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide:
+                    const BorderSide(color: CheckoutView.borderColor),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: const BorderSide(color: CheckoutView.brown),
+              ),
+            ),
+            items: items
+                .map(
+                  (item) => DropdownMenuItem<String>(
+                    value: item,
+                    child: Text(item, style: const TextStyle(fontSize: 11)),
+                  ),
+                )
+                .toList(),
           ),
         ),
       ],

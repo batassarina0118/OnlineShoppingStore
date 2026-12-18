@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../utils/validators.dart';
 import 'admin_dashboard_view.dart';
 import 'admin_theme.dart';
+import '../../model/admin_settings_model.dart';
 
 class AdminLoginView extends StatefulWidget {
   const AdminLoginView({super.key});
@@ -16,9 +17,7 @@ class _AdminLoginViewState extends State<AdminLoginView> {
   final _password = TextEditingController();
   bool _obscure = true;
 
-  // Dummy admin account
-  static const _adminEmail = 'admin@poshak.com';
-  static const _adminPassword = 'admin123';
+
 
   @override
   void dispose() {
@@ -30,7 +29,8 @@ class _AdminLoginViewState extends State<AdminLoginView> {
   void _login() {
     if (!_formKey.currentState!.validate()) return;
 
-    if (_email.text.trim() == _adminEmail && _password.text == _adminPassword) {
+       if (_email.text.trim() == AdminSettings.adminEmail &&
+        _password.text == AdminSettings.adminPassword) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const AdminDashboardView()),

@@ -402,6 +402,8 @@ class _PaymentPageState extends State<PaymentPage> {
       );
 
       if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Order confirmed')));
       Navigator.push(
         context,
         MaterialPageRoute(

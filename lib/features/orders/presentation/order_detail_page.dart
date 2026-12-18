@@ -36,8 +36,9 @@ class OrderDetailPage extends StatelessWidget {
         ),
       );
       if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Order cancelled.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Order status update: Order cancelled')),
+        );
       }
     } catch (e) {
       if (context.mounted) {
@@ -84,6 +85,15 @@ class OrderDetailPage extends StatelessWidget {
             ),
             Text('Placed on ${formatDate(order.placedAt)}'),
             const SizedBox(height: 16),
+            if (order.status == OrderStatus.cancelled)
+              Card(
+                color: theme.colorScheme.errorContainer,
+                child: const ListTile(
+                  leading: Icon(Icons.cancel_outlined),
+                  title: Text('Order status update'),
+                  subtitle: Text('Cancelled'),
+                ),
+              ),
             _Section(
               title: 'Items',
               child: Column(
