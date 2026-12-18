@@ -21,6 +21,24 @@ class PoshakNavBar extends StatefulWidget {
 
 class _PoshakNavBarState extends State<PoshakNavBar> {
   bool _showSearch = false; // phone only: is the search box open?
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  // Opens the Products page with only the matching products
+  void _search(String text) {
+    final q = text.trim();
+    if (q.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ProductsView(query: q)),
+    );
+  }
 
   void _openLink(String label) {
     if (label == widget.activeLink) return;
@@ -83,6 +101,9 @@ class _PoshakNavBarState extends State<PoshakNavBar> {
 
   Widget _searchField() {
     return TextField(
+      controller: _searchController,
+      textInputAction: TextInputAction.search,
+      onSubmitted: _search,
       decoration: InputDecoration(
         hintText: 'Search for clothes, brands, etc...',
         hintStyle: const TextStyle(fontSize: 13, color: AppColors.textGrey),

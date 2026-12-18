@@ -7,9 +7,11 @@ import 'widgets/product_card.dart';
 
 // category == null  -> "Women" page with all products
 // category == 'Dresses' -> only dresses
+// query == 'kurta' -> only products matching the search text
 class ProductsView extends StatefulWidget {
   final String? category;
-  const ProductsView({super.key, this.category});
+  final String? query; // text typed in the search box
+  const ProductsView({super.key, this.category, this.query});
 
   @override
   State<ProductsView> createState() => _ProductsViewState();
@@ -48,6 +50,8 @@ class _ProductsViewState extends State<ProductsView> {
     }
   }
 
+  bool get _isSearching => (widget.query ?? '').trim().isNotEmpty;
+
   List<String> get _selectedCategories =>
       _categories.entries.where((e) => e.value).map((e) => e.key).toList();
 
@@ -56,6 +60,17 @@ class _ProductsViewState extends State<ProductsView> {
     List<Product> list = selected.isEmpty
         ? List.of(sampleProducts)
         : sampleProducts.where((p) => selected.contains(p.category)).toList();
+
+    // Search: match the product name or its category
+    if (_isSearching) {
+      final q = widget.query!.trim().toLowerCase();
+      list = list
+          .where((p) =>
+              p.name.toLowerCase().contains(q) ||
+              p.category.toLowerCase().contains(q))
+          .toList();
+    }
+
     if (_sort == 'Price: Low to High') {
       list.sort((a, b) => a.price.compareTo(b.price));
     } else if (_sort == 'Price: High to Low') {
@@ -64,15 +79,12 @@ class _ProductsViewState extends State<ProductsView> {
     return list;
   }
 
-  // Back from "Dresses" goes to "Women"; back from "Women" goes to Home.
-    // Back goes to the page you came from.
+  // Back goes to the page you came from.
   void _goBack() {
-    if (widget.category != null) {
-      if (Navigator.canPop(context)) {
-        Navigator.pop(context); // came from the Categories page
-      } else {
-        AppNav.toWomen(context); // came from a product page
-      }
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    } else if (widget.category != null) {
+      AppNav.toWomen(context); // came from a product page
     } else {
       AppNav.toHome(context);
     }
@@ -205,7 +217,9 @@ class _ProductsViewState extends State<ProductsView> {
   Widget _productArea() {
     final products = _filtered;
     final selected = _selectedCategories;
-    final String title = selected.length == 1 ? selected.first : 'All Products';
+    final String title = _isSearching
+        ? 'Results for "${widget.query!.trim()}"'
+        : (selected.length == 1 ? selected.first : 'All Products');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +269,7 @@ class _ProductsViewState extends State<ProductsView> {
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 60),
             child: Center(
-              child: Text('No products in this category yet.',
+              child: Text('No products found.',
                   style: TextStyle(color: AppColors.textGrey)),
             ),
           )
