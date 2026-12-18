@@ -46,7 +46,8 @@ class OrderTrackingPage extends StatelessWidget {
                 color: theme.colorScheme.errorContainer,
                 child: const ListTile(
                   leading: Icon(Icons.cancel_outlined),
-                  title: Text('This order was cancelled'),
+                  title: Text('Order status update'),
+                  subtitle: Text('This order was cancelled'),
                 ),
               )
             else
