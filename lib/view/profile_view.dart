@@ -3,6 +3,7 @@ import '../model/user_model.dart';
 import 'personal_info_view.dart';
 import 'login_view.dart';
 import 'wish_list_view.dart';
+import 'package:online_shopping/features/orders/presentation/orders_page.dart';
 
 const kBrown = Color(0xFF8B5A2B);
 const kCream = Color(0xFFF8F4EE);
@@ -73,7 +74,10 @@ class _ProfileViewState extends State<ProfileView> {
                 }),
                 const Divider(height: 1),
                 _menuItem(Icons.shopping_bag_outlined, 'My Orders', () {
-                  _comingSoon('My Orders');
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const OrdersPage()),
+                  );
                 }),
                 const Divider(height: 1),
                                _menuItem(Icons.favorite_border, 'Wishlist', () {
