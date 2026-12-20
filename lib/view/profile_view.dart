@@ -119,10 +119,6 @@ class _ProfileViewState extends State<ProfileView> {
         onTap: onTap,
       );
 
-  void _comingSoon(String name) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('$name coming soon')));
-  }
 
   void _logout() {
     // Clears all screens and goes back to login
